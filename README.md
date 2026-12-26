@@ -1,6 +1,6 @@
 # La Clairière
 
-Jeu mobile 3D de type arcade idle : d'une vieille hache à la cité des étoiles.
+Jeu mobile 3D de type arcade idle : d'une vieille hache à une île privée.
 
 - `index.html` : page et menus
 - `game.js` : tout le jeu (les réglages d'équilibrage sont en haut)
