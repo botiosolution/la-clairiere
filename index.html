@@ -47,6 +47,9 @@ h1,h2,b.n{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height
 #col h3{font:400 19px "Lilita One",Nunito,sans-serif;margin:16px 0 8px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.it{background:#f3e4c4;border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.15;color:#765238}.it i{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:9px;transform:rotate(45deg) scale(.75)}.it.ok{color:#3b1e0c;background:#ffe3a0}.it.ok i{border:3px solid #3b1e0c}
 .tps{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}.tps button{padding:8px 14px}.tps [aria-pressed=true]{background:var(--sun)}#tst{background:#ffe3a0;border-radius:18px;padding:1px 16px 20px;margin-bottom:12px}.sub{margin-top:26px}.bar{display:block;height:12px;border-radius:6px;background:#ead7b0;margin-top:6px;overflow:hidden}.bar u{display:block;height:100%;background:#58a764}.ends{display:grid;gap:14px}#boot{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#24452f;padding:24px}#boot h1{font-size:48px}
 .top>div:first-child .chip{width:max-content}
+@media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
+#wel{position:fixed;inset:0;z-index:50;background:#24452ff2;overflow:auto;display:flex;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 16px)}#wel[hidden]{display:none}
+.wc{margin:auto;width:min(100%,440px);font-size:18px}.wc h1{font:400 40px "Lilita One",Nunito,sans-serif;color:var(--sun);margin:0 0 8px}.wc ol{padding-left:26px;margin:12px 0}.wc li{margin:10px 0}.wc .btn{display:block;width:100%;margin-top:14px;min-height:52px}.wn{opacity:.85;font-size:16px}
 /* grands écrans et pliants ouverts */
 @media(min-width:600px) and (min-height:480px){
 #hud{padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
@@ -82,6 +85,9 @@ h1,h2,b.n{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height
 <div class="tr"><textarea id="trIn" rows="2" aria-label="Code de partie" placeholder="Colle un code de partie" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn alt" id="trGo">Charger</button></div>
 <div class="row"><span><b>Recommencer</b><small>Efface toute ta progression</small></span><button class="btn alt" id="rst">Effacer</button></div></section>
 <section class="sheet" id="fin"><h2>Ton empire est complet !</h2><p id="fint"></p><div class="ends"><button class="btn" id="finn">Nouvel empire, plus de gains</button><button class="btn alt" id="finc">Continuer à jouer</button></div></section>
+<div id="wel" hidden><div class="wc"><h1>La Clairière</h1>
+<div id="welI" hidden><p>Installe le jeu pour jouer en plein écran :</p><ol id="welS"></ol><p class="wn">L’app garde sa propre partie : installe-la avant de commencer.</p><button class="btn alt" id="welGo">Jouer ici quand même</button></div>
+<div id="welA" hidden><p>Tu as déjà une partie sur l’ancien lien ?</p><button class="btn" id="welNew">Nouvelle partie</button><button class="btn alt" id="welOld">J’ai un code de partie</button></div></div></div>
 <div id="boot"><h1>La Clairière</h1><p id="bootp">La forêt pousse…</p></div>
 <script src="three.min.js"></script><script src="game.js"></script>
 </body></html>
