@@ -492,7 +492,14 @@ for(const n of['touchmove','gesturestart','dblclick'])document.addEventListener(
 let doc=null,busy=false,lastCloud=0,lastSaved=0;
 const pack=()=>({...S,money:Math.round(S.money),at:lastSaved});
 const cloud=async()=>{if(!doc||busy||S.test)return;busy=true;lastCloud=Date.now();try{await doc.set({json:JSON.stringify(pack()),at:lastSaved})}catch(e){}busy=false};
-const save=(now)=>{lastSaved=Date.now();dirty=false;try{localStorage.setItem(S.test?KEY+'-test':KEY,JSON.stringify(pack()))}catch(e){}if(doc&&(now||Date.now()-lastCloud>20000))cloud()};
+// Sur Android, l'appli et l'onglet du navigateur partagent la même sauvegarde : seule la dernière page utilisée a le droit d'écrire.
+// Une page qui a perdu la main relit la sauvegarde avant de reprendre. hold : page d'installation affichée, elle n'écrit jamais.
+const ME=Math.random().toString(36).slice(2),OWN=KEY+'-own';let hold=false;
+const mine=()=>{try{return localStorage.getItem(OWN)===ME}catch(e){return true}},own=()=>{try{localStorage.setItem(OWN,ME)}catch(e){}};
+const read=()=>{try{const g=k=>JSON.parse(localStorage.getItem(k));return(localStorage.getItem(KEY+'-mode')==='test'&&g(KEY+'-test'))||g(KEY)}catch(e){return null}};
+const retake=()=>{if(!booted||hold||document.hidden||mine())return;const d=read();own();if(d)start(d)};
+document.addEventListener('visibilitychange',retake);addEventListener('pageshow',retake);addEventListener('focus',retake);addEventListener('pointerdown',retake,true);
+const save=(now)=>{if(hold||!mine())return;lastSaved=Date.now();dirty=false;try{localStorage.setItem(S.test?KEY+'-test':KEY,JSON.stringify(pack()))}catch(e){}if(doc&&(now||Date.now()-lastCloud>20000))cloud()};
 setInterval(()=>{if(dirty)save()},2000);
 const leave=()=>{if(ac&&document.hidden)ac.suspend().catch(()=>{});if(document.hidden){stop();if(booted){save(true)}}};document.addEventListener('visibilitychange',leave);addEventListener('pagehide',()=>booted&&save());
 const connect=async()=>{const c=window.claude;if(!c||!c.use)return;try{const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const d=db.doc('data/users/'+id+'/save'),s=await d.get();if(s.metadata&&s.metadata.fromCache)return;
@@ -518,9 +525,9 @@ addEventListener('scroll',recale,true);addEventListener('pointerdown',recale,tru
 $('trPa').onclick=async()=>{const no=()=>say('Appuie longtemps dans la case, puis touche Coller.');try{const t=(await navigator.clipboard.readText()).trim();if(!t)return no();$('trIn').value=t;$('trGo').click()}catch(e){no()}};
 const welcome=had=>{if(window.claude||window.top!==window||/claude/.test(location.hostname))return;const w=$('wel'),off=()=>{w.hidden=true};
  if(APP){if(had)return;$('welA').hidden=false;$('welNew').onclick=off;$('welOld').onclick=()=>{off();$('bEmp').click();setTimeout(()=>{$('trPa').scrollIntoView({block:'center'});recale()},350)}}
- else{if(!matchMedia('(pointer:coarse)').matches)return;$('welI').hidden=false;const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('welS').innerHTML=(ios?['Ouvre cette page dans <b>Safari</b>.','Touche <b>Partager</b>, le carré avec une flèche. S’il est caché, touche d’abord <b>•••</b>.','Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']:['Ouvre le menu <b>⋮</b> du navigateur.','Choisis <b>Ajouter à l’écran d’accueil</b> ou <b>Installer</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']).map(x=>'<li>'+x+'</li>').join('');$('welGo').onclick=off}
+ else{if(!matchMedia('(pointer:coarse)').matches)return;$('welI').hidden=false;const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('welS').innerHTML=(ios?['Ouvre cette page dans <b>Safari</b>.','Touche <b>Partager</b>, le carré avec une flèche. S’il est caché, touche d’abord <b>•••</b>.','Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']:['Ouvre le menu <b>⋮</b> du navigateur.','Choisis <b>Ajouter à l’écran d’accueil</b> ou <b>Installer</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']).map(x=>'<li>'+x+'</li>').join('');hold=true;$('welGo').onclick=()=>{off();hold=false;retake();own()}}
  w.hidden=false};
-const boot=d=>{let s=d&&d.game;if(!s)try{s=JSON.parse(localStorage.getItem(localStorage.getItem(KEY+'-mode')==='test'?KEY+'-test':KEY)||localStorage.getItem(KEY))}catch(e){}start(s||fresh());booted=true;welcome(!!s);$('boot').remove();requestAnimationFrame(loop);connect();setTimeout(daily,1800)};
+const boot=d=>{const s=(d&&d.game)||read();start(s||fresh());booted=true;welcome(!!s);if(!hold)own();if(APP&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});$('boot').remove();requestAnimationFrame(loop);connect();setTimeout(daily,1800)};
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({game:pack()}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 window.clairiere={step,stick,target,get S(){return S},get seen(){return seen},zones,get trees(){return trees},UP,TL,TRO,pct,legendI:()=>legend.i,offer,daily,gift,finds,COL,auto,rate,did,canGrow,get net(){return netSec},get riding(){return rideOn},get tune(){return mStep},dog,get fx(){return{boost,combo,frenzy,bits:bits.length,pr}},frz(){combo=.99},bInfo,lvl,RG,enter,finale};
