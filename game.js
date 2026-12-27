@@ -289,9 +289,9 @@ const target=()=>{ // prochain objectif, montré par la flèche
  return{s:S.felled<2?'Glisse ton doigt et approche-toi d’un arbre':'Prochain achat : '+p.n+', encore '+fmt(need),o:near()}};
 
 let chopT=0,swing=0,xferT=0,stick={x:0,z:0};
-// Repousse : une ressource coupée revient en 15 min en moyenne (2 min s'il n'en reste presque plus).
+// Repousse : une ressource coupée revient en 8 min en moyenne (75 s s'il n'en reste presque plus).
 // Jamais sur un bâtiment, un cercle d'achat, un chemin, ni les géants légendaires.
-const REGROW=900,FAST=120;
+const REGROW=480,FAST=75;
 const canGrow=t=>!t.no&&!t.nur&&!t.big&&!inRoad(t)&&!(Math.abs(t.x)<2.8&&t.z>-23)&&!PADS.some(p=>dist(t,p)<p.r+.9);
 const regrow=dt=>{const k=CR*1000,cut=new Set(S.cut);let left=0;const l=[];for(const t of trees){if(t.nur||t.no||t.big)continue;if(t.alive)left++;else if(!t.fall&&cut.has(k+t.i)&&canGrow(t)&&(CR!==S.r||dist(t,S)>4))l.push(t)}
  const p=dt/(left<25?FAST:REGROW),back=new Set();for(const t of l)if(R()<p){t.alive=true;t.hp=t.max;t.g=.05;setTree(t);back.add(k+t.i)}if(back.size){S.cut=S.cut.filter(i=>!back.has(i));dirty=true}};
@@ -441,7 +441,7 @@ const TL=()=>[TK(S.r),'bag','boots','team','dog'];
 const need=k=>{const r=k==='axe'?0:/^t\d+$/.test(k)?+k.slice(1):-1,l=S.up[k]+1;return r>=0&&l>3&&l<UP[k].l.length&&!openR(r+l-3)?r+l-3:0},nx=k=>need(k)?0:UP[k].c[S.up[k]+1]||0;
 // Meilleur engin accessible dans un monde déjà dépassé : achat direct, au prix de tous les niveaux qui manquent
 const top0=()=>{const k=TK(S.r),u=UP[k],l0=S.up[k];let l=u.l.length-1;while(l>3&&!openR(S.r+l-3))l--;if(l<4||l<l0+2)return null;let c=0;for(let i=l0+1;i<=l;i++)c+=u.c[i];return{k,l,c}};
-const VER='27 décembre, n° 5';$('ver').textContent='Version du '+VER;
+const VER='27 décembre, n° 6';$('ver').textContent='Version du '+VER;
 const tools=upd=>{const M=top0();if(!upd)$('tools').innerHTML=(M?`<div class="row"><span><b>${UP[M.k].l[M.l]}</b><small>Le meilleur engin pour ce monde : coupe ${MANY[M.l]} à la fois</small></span><button class="btn" id="u-max">${fmt(M.c)}</button></div>`:'')+TL().map(k=>{const u=UP[k],l=S.up[k],n=l+1<u.l.length,w=need(k);return`<div class="row"><span><b>${u.n}</b><small>${u.l[l]}${n?' → '+u.l[l+1]+(l>2&&k===TK(S.r)?' : coupe '+MANY[l+1]+' à la fois':''):''}${w?'<br>Se débloque en ouvrant '+RG[w].to:''}</small></span><button class="btn" id="u-${k}">${w?'Bloqué':n?fmt(u.c[l+1]):'Au max'}</button></div>`}).join('');
  if(M&&$('u-max'))$('u-max').disabled=S.money<M.c;for(const k of TL()){const c=nx(k);$('u-'+k).disabled=!c||S.money<c}};
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='u-max'){const M=top0();if(!M||S.money<M.c)return;S.money-=M.c;S.up[M.k]=M.l;beep(600,.3,'square',.05,1600);toast(UP[M.k].l[M.l]+' !');tools();save(true);return}const k=b.id.slice(2),c=nx(k);if(!c||S.money<c)return;S.money-=c;S.up[k]++;beep(600,.2,'square',.05,1200);tools();save(true)});
