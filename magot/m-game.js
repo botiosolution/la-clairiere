@@ -280,7 +280,7 @@ const hud=()=>{if(!visit)tg0=target();{const a=$('hl').getBoundingClientRect(),g
  $('bVil').classList.toggle('dot',Object.keys(S.due).length>0);$('bTool').classList.toggle('dot',TL().some(k=>{const q=upC(k);return q&&q.s<=S.st&&S.money>=upCost(q)})||Object.keys(HIRE).some(k=>{const c=hireC(k);return c!==null&&B(HIRE[k].u)&&S.money>=c}));$('bBiz').classList.toggle('dot',S.def.some(d=>d.ok)||Object.keys(S.com).some(i=>S.com[i]<BMAX&&S.money>=cCost(+i)*3));if($('sTool').classList.contains('on'))tools(true);if($('sBiz').classList.contains('on'))biz(true)};
 
 /* ---------- Menus ---------- */
-const VER='27 décembre, n° 10';
+const VER='27 décembre, n° 11';
 const sheetOn=()=>!$('duel').hidden||!!document.querySelector('.sheet.on'),sheet=id=>{for(const e of document.querySelectorAll('.sheet'))e.classList.toggle('on',e.id===id&&!e.classList.contains('on'));if(id)$(id).scrollTop=0;if(id==='sTool')tools();if(id==='sVil')ville();if(id==='sBiz')biz();if(id==='sAmi'&&window.amis)amis()};
 const row=(b,s,r,c='')=>`<div class="row ${c}"><span><b>${b}</b>${s?`<small>${s}</small>`:''}</span>${r}</div>`;
 // Effet d'une amélioration, à un niveau et un renfort donnés
