@@ -280,7 +280,7 @@ const hud=()=>{if(!visit)tg0=target();{const a=$('hl').getBoundingClientRect(),g
  $('bVil').classList.toggle('dot',Object.keys(S.due).length>0);$('bTool').classList.toggle('dot',TL().some(k=>{const q=upC(k);return q&&q.s<=S.st&&S.money>=upCost(q)})||Object.keys(HIRE).some(k=>{const c=hireC(k);return c!==null&&B(HIRE[k].u)&&S.money>=c}));$('bBiz').classList.toggle('dot',S.def.some(d=>d.ok)||Object.keys(S.com).some(i=>S.com[i]<BMAX&&S.money>=cCost(+i)*3));if($('sTool').classList.contains('on'))tools(true);if($('sBiz').classList.contains('on'))biz(true)};
 
 /* ---------- Menus ---------- */
-const VER='27 décembre, n° 13';
+const VER='27 décembre, n° 14';
 const sheetOn=()=>!$('duel').hidden||!!document.querySelector('.sheet.on'),sheet=id=>{for(const e of document.querySelectorAll('.sheet'))e.classList.toggle('on',e.id===id&&!e.classList.contains('on'));if(id)$(id).scrollTop=0;if(id==='sTool')tools();if(id==='sVil')ville();if(id==='sBiz')biz();if(id==='sAmi'&&window.amis)amis()};
 const row=(b,s,r,c='')=>`<div class="row ${c}"><span><b>${b}</b>${s?`<small>${s}</small>`:''}</span>${r}</div>`;
 // Effet d'une amélioration, à un niveau et un renfort donnés
@@ -380,7 +380,7 @@ let mineS=null;const goVisit=(name,d)=>{save();mineS=pack();visit=name;sheet();s
 const vstep=dt=>{work(dt);for(const t of nodes)if(t.fall>0){t.fall=0;setN(t)};if(cust.length>40)cust.length=40};
 const welcome=had=>{if(window.claude||window.top!==window||/claude/.test(location.hostname)||APP||had||!matchMedia('(pointer:coarse)').matches)return;const w=$('wel'),ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('welS').innerHTML=(ios?['Ouvre cette page dans <b>Safari</b>.','Touche <b>Partager</b>, le carré avec une flèche. S’il est caché, touche d’abord <b>•••</b>.','Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']:['Ouvre le menu <b>⋮</b> du navigateur.','Choisis <b>Ajouter à l’écran d’accueil</b> ou <b>Installer</b>.','Lance le jeu avec sa <b>nouvelle icône</b>.']).map(x=>'<li>'+x+'</li>').join('');wait=true;w.hidden=false;$('welGo').onclick=()=>{w.hidden=true;wait=false;own()}};
 size();$('ver').textContent='MAGOT, version du '+VER;
-{const s=read();start(s||fresh());// plaque des anciens de La Clairière
+{const s=read();if(s)s.flt='';/* on repart toujours sur « Tout » */start(s||fresh());// plaque des anciens de La Clairière
  try{const o=JSON.parse(localStorage.getItem('clairiere1'));if(o&&!S.anc){const n=['la forêt','la carrière','la mine','l’usine','l’aéroport','le port pétrolier','la jungle','le labo','les casinos','l’île privée'];let r=0;for(let i=0;i<9;i++)if(o.built&&o.built[i?'train_'+i:'train'])r=i+1;S.anc='Ancien de La Clairière : '+n[r]+', '+(o.tro||[]).length+' trophées'}}catch(e){}
  booted=true;welcome(!!s||(()=>{try{return!!localStorage.getItem('clairiere1')}catch(e){return false}})());if(!wait)own();if(APP&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});$('boot').remove();requestAnimationFrame(loop);setTimeout(daily,2500)}
 // Page restée ouverte pendant l'heure d'ouverture : on relit tout
@@ -388,5 +388,7 @@ setInterval(()=>{if(OUV&&booted&&!wait&&!visit&&!S.test&&avantOuv(S)){save();loc
 // Changer de jeu : La Clairière est dans le dossier du dessus, sa partie est sur le même appareil
 try{if(!window.claude&&/\/magot\/$/.test(location.pathname.replace(/index\.html$/,''))&&localStorage.getItem('clairiere1'))$('clRow').hidden=false}catch(e){}
 $('clB').onclick=()=>{save();try{localStorage.setItem('jeu-clairiere',Date.now())}catch(e){}location.href='../'};
+// Choix « Récolte » oublié : on prévient quand on reste devant autre chose
+{let n=0,at=0;setInterval(()=>{const f=booted&&!visit&&!sheetOn()&&flt();$('bFlt').classList.toggle('sel',!!f);if(!f)return n=0;const o=near(nodes);n=o&&o.ty!==f&&dist(o,S)<1.9?n+1:0;if(n>=2&&Date.now()>at){at=Date.now()+9e3;n=0;toast('Tu ne récoltes que : '+NAME(f).toLowerCase()+'. Touche le bouton jaune !');$('bFlt').classList.remove('hop');void $('bFlt').offsetWidth;$('bFlt').classList.add('hop')}},700)}
 window.magot={buyShop,slvC,railC,buyRail,RL,hire,hireC,step,draw,target,stick,buyUp,lvl,upC,upCost,TL,cost,skip,zoom,evStart,offer,nodes,PADS,cCost,income,claim,bot(v){botPick=v},setK(k){K=k},get S(){return S},get OP(){return OP},get team(){return team},get Z(){return Z},get ev(){return ev},B,goVisit,leaveVisit,start,fresh,left$,lack,cap,pct,ren};
 if('serviceWorker'in navigator&&!window.claude&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
