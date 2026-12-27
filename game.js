@@ -443,7 +443,7 @@ const TL=()=>[TK(S.r),'bag','boots','team','dog'];
 const need=k=>{const r=k==='axe'?0:/^t\d+$/.test(k)?+k.slice(1):-1,l=S.up[k]+1;return r>=0&&l>3&&l<UP[k].l.length&&!openR(r+l-3)?r+l-3:0},nx=k=>need(k)?0:UP[k].c[S.up[k]+1]||0;
 // Meilleur engin accessible dans un monde déjà dépassé : achat direct, au prix de tous les niveaux qui manquent
 const top0=()=>{const k=TK(S.r),u=UP[k],l0=S.up[k];let l=u.l.length-1;while(l>3&&!openR(S.r+l-3))l--;if(l<4||l<l0+2)return null;let c=0;for(let i=l0+1;i<=l;i++)c+=u.c[i];return{k,l,c}};
-const VER='27 décembre, n° 8';$('ver').textContent='Version du '+VER;
+const VER='27 décembre, n° 9';$('ver').textContent='Version du '+VER;
 const tools=upd=>{const M=top0();if(!upd)$('tools').innerHTML=(M?`<div class="row"><span><b>${UP[M.k].l[M.l]}</b><small>Le meilleur engin pour ce monde : coupe ${MANY[M.l]} à la fois</small></span><button class="btn" id="u-max">${fmt(M.c)}</button></div>`:'')+TL().map(k=>{const u=UP[k],l=S.up[k],n=l+1<u.l.length,w=need(k);return`<div class="row"><span><b>${u.n}</b><small>${u.l[l]}${n?' → '+u.l[l+1]+(l>2&&k===TK(S.r)?' : coupe '+MANY[l+1]+' à la fois':''):''}${w?'<br>Se débloque en ouvrant '+RG[w].to:''}</small></span><button class="btn" id="u-${k}">${w?'Bloqué':n?fmt(u.c[l+1]):'Au max'}</button></div>`}).join('');
  if(M&&$('u-max'))$('u-max').disabled=S.money<M.c;for(const k of TL()){const c=nx(k);$('u-'+k).disabled=!c||S.money<c}};
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='u-max'){const M=top0();if(!M||S.money<M.c)return;S.money-=M.c;S.up[M.k]=M.l;beep(600,.3,'square',.05,1600);toast(UP[M.k].l[M.l]+' !');tools();save(true);return}const k=b.id.slice(2),c=nx(k);if(!c||S.money<c)return;S.money-=c;S.up[k]++;beep(600,.2,'square',.05,1200);tools();save(true)});
@@ -480,7 +480,7 @@ const clean=d=>{if(!d||typeof d!=='object'||d.test||!d.built||typeof d.built!=='
 const say=t=>{$('trT').textContent=t};
 // Partie de test : séparée de la vraie, jamais envoyée au compte, transférable seulement comme partie de test
 let real=null;
-const TPS=[0,5000,1e5,5e6,5e8];
+const TPS=[0,5000,1e5,5e6,5e8,1e9,5e9];
 const testOn=d=>{if(!S.test){save(true);real=pack()}if(!d)try{d=JSON.parse(localStorage.getItem(KEY+'-test'))}catch(e){}if(!d)d={...JSON.parse(JSON.stringify(real)),tps:5000};start({...d,test:true,tps:TPS.includes(d.tps)?d.tps:5000});try{localStorage.setItem(KEY+'-mode','test')}catch(e){}save();sheet();toast('Partie de test')};
 const testOff=()=>{save();let d=real;try{d=JSON.parse(localStorage.getItem(KEY))||real;localStorage.removeItem(KEY+'-mode')}catch(e){}start({...(d||fresh()),test:false,tps:0});real=null;save(true);sheet();toast('Ta vraie partie')};
 const testUI=()=>{$('tst').hidden=!S.test;if(S.test)$('tst').innerHTML='<h2 class="sub">Partie de test</h2><p>Ta vraie partie est en pause, elle ne bouge pas. Argent offert par seconde :</p><div class="tps">'+TPS.map(v=>`<button class="btn alt" data-v="${v}" aria-pressed="${S.tps===v}">${v?fmt(v):'Rien'}</button>`).join('')+'</div><div class="ends"><button class="btn alt" data-w="1">Finir ce monde et passer au suivant</button><button class="btn" data-x="1">Revenir à ma vraie partie</button></div>'};
