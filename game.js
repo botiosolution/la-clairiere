@@ -288,7 +288,7 @@ const target=()=>{ // prochain objectif, montré par la flèche
  if(BK('mill')&&!BK('port1')&&q[1]>=6)return{s:'Prends la marchandise et vends-la',o:ST[mk].o};
  return{s:S.felled<2?'Glisse ton doigt et approche-toi d’un arbre':'Prochain achat : '+p.n+', encore '+fmt(need),o:near()}};
 
-let chopT=0,swing=0,xferT=0,cntT=0,stick={x:0,z:0};
+let chopT=0,swing=0,xferT=0,stick={x:0,z:0};
 // Repousse : une ressource coupée revient en 15 min en moyenne (2 min s'il n'en reste presque plus).
 // Jamais sur un bâtiment, un cercle d'achat, un chemin, ni les géants légendaires.
 const REGROW=900,FAST=120;
@@ -351,11 +351,11 @@ const step=dt=>{look();
  CHESTS.forEach((c,i)=>{const id=CR*10+i;if(!S.chest.includes(id)&&dist(c,S)<1.6){S.chest.push(id);S.money+=c.v;toast('Coffre caché : +'+fmt(c.v));beep(700,.3,'square',.05,1400);dirty=true}chests[i].visible=!S.chest.includes(id)});
  pet(dt);surprise(dt,mv);convoy(dt);
  /* zones */
- cntT=dist(S,CNT)<1.35?cntT+dt:0;xferT-=dt;if(xferT<=0){xferT=.065;
-  // Comptoir : tout ce qui peut partir part d'un coup, quel que soit l'ordre du sac. cntT évite de vider le sac en passant devant.
-  if((cntT>.7||cntT>0&&Math.hypot(stick.x,stick.z)<.15)&&S.carry.length){const best=BEST(),keep=[];let n=0;for(let i=S.carry.length-1;i>=0;i--){const ty=S.carry[i];if(!best.includes(ty)){S.cash[CR]+=ITEMS[ty].p*mult();S.sold++;if(n++<12)flyTo(ty,S,CASH)}else if(S.stock[ty]<stockMax){S.stock[ty]++;if(n++<12)flyTo(ty,S,{x:0,z:9.5},1.2,1)}else keep.unshift(ty)}if(n){S.carry=keep;beep(300,.08,'sine',.06,500);dirty=true}}
+ xferT-=dt;if(xferT<=0){xferT=.065;
+  // Dépôt : DEP objets à la fois. Le comptoir prend le premier objet qui passe en partant du dessus, pour ne jamais bloquer sur l'ordre du sac.
+  const DEP=2;if(dist(S,CNT)<1.35){const best=BEST();for(let n=0;n<DEP;n++){let i=S.carry.length-1;while(i>=0&&best.includes(S.carry[i])&&S.stock[S.carry[i]]>=stockMax)i--;if(i<0)break;const ty=S.carry.splice(i,1)[0];if(!best.includes(ty)){S.cash[CR]+=ITEMS[ty].p*mult();S.sold++;flyTo(ty,S,CASH)}else{S.stock[ty]++;flyTo(ty,S,{x:0,z:9.5},1.2,1);beep(300,.04,'sine',.05)}dirty=true}}
   for(const k in ST)if(B(k)){const s=ST[k],q=S.st[k];
-   if(dist(S,s.i)<1.3)s.inp.forEach((ty,j)=>{let n=0;while((s.k==='mill'||q[j*2]<40)&&takeFrom(S.carry,ty)){q[j*2]++;if(n++<12)flyTo(ty,S,s.i)}if(n){beep(300,.08,'sine',.06,500);dirty=true}});
+   if(dist(S,s.i)<1.3)s.inp.forEach((ty,j)=>{let n=0;while(n<DEP&&(s.k==='mill'||q[j*2]<40)&&takeFrom(S.carry,ty)){q[j*2]++;n++;flyTo(ty,S,s.i)}if(n){beep(300,.04,'sine',.05);dirty=true}});
    if(dist(S,s.o)<1.3&&q[1]>0&&S.carry.length<cap()){q[1]--;S.carry.push(s.out);flyTo(s.out,s.o,S);beep(420,.04,'sine',.05);dirty=true}}
   if(S.cash[CR]>0&&dist(S,CASH)<1.5){const n=Math.min(S.cash[CR],Math.max(2*RG[CR].m,Math.ceil(S.cash[CR]/12)));S.cash[CR]-=n;S.money+=n;got+=n;gotT=.35;flyTo('bill',CASH,S);beep(880,.04,'square',.025);dirty=true}}
   if(jet>0)jet+=dt;
