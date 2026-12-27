@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>La Clairière</title>
+<script>/* À l'heure dite, La Clairière ouvre MAGOT, sauf si on a choisi de revenir ici depuis. Aucune sauvegarde n'est touchée. */
+var MAGOT_AT=1798398457000,versMagot=function(){try{return MAGOT_AT>0&&!window.claude&&Date.now()>=MAGOT_AT&&!(+localStorage.getItem('jeu-clairiere')>=MAGOT_AT)}catch(e){return false}};if(versMagot())location.replace('magot/')</script>
 <meta name="claude:search" content="Jeu mobile 3D en français, de type arcade idle ou idle tycoon. On déplace un bûcheron au pouce, on coupe des arbres, on vend des bûches, puis on construit des ateliers et on embauche une équipe. Dix régions sur une seule carte, de la forêt à une île privée, en passant par l’usine, le port, la jungle et les casinos, avec des commerces à améliorer, un chien, des véhicules, des objets rares et des surprises. Décor low poly vu de haut.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -84,6 +86,7 @@ h1,h2,b.n{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height
 <div class="row" id="fsrow" hidden><span><b>Plein écran</b></span><button class="btn alt" id="fs">Activer</button></div>
 <div class="row"><span><b>Son</b></span><button class="btn alt" id="snd">Oui</button></div>
 <div class="row"><span><b>Musique</b></span><button class="btn alt" id="mu">Oui</button></div>
+<div class="row" id="mgRow" hidden><span><b>Changer de jeu</b><small>Retourne dans MAGOT</small></span><button class="btn alt" id="mgB">MAGOT</button></div>
 <div class="row"><span><b>Transférer ma partie</b><small id="trT">Copie ton code ici, puis colle-le à la nouvelle adresse</small></span><button class="btn alt" id="trOut">Copier</button></div>
 <div class="tr"><textarea id="trIn" rows="2" inputmode="none" aria-label="Code de partie" placeholder="Colle un code de partie" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn alt" id="trGo">Charger</button></div>
 <button class="btn" id="trPa" style="margin:0 0 16px">Coller mon code</button>
