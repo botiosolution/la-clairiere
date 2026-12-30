@@ -2,7 +2,7 @@
 /* LA GROSSE DALLE : tous les réglages sont ici. Chaque zone est une chaîne : lame, tapis, machine, tapis, serveurs, clients. */
 // Débit (portions par seconde) de chaque maillon selon son niveau. Le plus lent décide de tout.
 const RATE=[0,.9,1.5,2.6,4.3,7,11];
-const PRICE=[.5,1,1.5,2,3],BAG=[8,12,18,28,42,64],RUN=[6.6,7.6,8.6,9.7,11];
+const PRICE=[.5,1,1.5,2,3];
 const PILE=[30,50,80,120,170,240,320],SLAB=[10,16,24,36,54,78,108],QMAX=[26,40,56,76,98,122,150];
 const TIER=[0,11,33,85,220,560,1450];// prix moyen d'un maillon, par niveau
 const CASHT=480,CASHG=1200;// secondes de ventes gardées pendant une absence : sans gérant, avec gérant
@@ -25,11 +25,19 @@ const UP={
  caisse:{n:()=>'Serveurs',max:6,w:1.1,x:-8.2,z:6.4,c1:14,l:()=>['Toi','Un serveur','Deux serveurs','Trois serveurs','Quatre serveurs','Cinq serveurs','Six champions'],see:()=>Z.up.t1>0},
  foule:{n:()=>'Enseigne',max:6,w:1.1,x:-11.3,z:6.4,c1:8,l:()=>['Aucune','Pancarte','Enseigne','Grande enseigne','Néons','Néons géants','Visible de l’espace'],see:()=>Z.up.fri>0},
  sauce:{n:()=>ZN[A].s,max:4,x:4.8,z:5.2,c:[0,30,130,420,1300],l:()=>ZN[A].sl,see:()=>Z.up.caisse>0},
- sac:{n:()=>'Bras',max:5,x:-11.3,z:.4,c:[0,3,15,60,220,800],l:()=>SL,see:()=>Z.sold>=8},
- pied:{n:()=>'Baskets',max:4,x:-8.2,z:.4,c:[0,12,55,200,750],l:()=>['Claquettes','Baskets','Bonnes baskets','Baskets à ressort','Rollers'],see:()=>A===0&&Z.up.t1>0},
  ger:{n:()=>'Gérant',max:1,x:4.8,z:8.5,c:[0,260],l:()=>['Personne','Ramasse l’argent'],see:()=>Z.up.t2>0},
  burg:{n:()=>A<4?ZN[A+1].n:'Le trône',max:1,x:9.6,z:9,c:[0,9000],l:()=>['Fermé',A<4?'Ouvrir la zone '+(A+2):'Roi de la dalle'],see:()=>Z.up.t2>0}};
 const UK=Object.keys(UP),LINES=['lame','t1','fri','t2','caisse','foule'];
 const r2=v=>{const p=10**Math.max(1,Math.floor(Math.log10(v))-1);return v<100?Math.round(v):Math.round(v/p)*p};
-const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max)return null;if(k==='burg'&&a===4)return 1e6;const t=k==='burg'?7:k==='ger'?3:k==='sauce'||k==='pied'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
+const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max)return null;if(k==='burg'&&a===4)return 1e6;const t=k==='burg'?7:k==='ger'?3:k==='sauce'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
 const rateL=(k,l)=>k==='fri'?[.5,...RATE.slice(1)][l]:k==='foule'?[.6,1.05,1.75,3,4.9,7.8,12][l]:RATE[l],rate=k=>rateL(k,Z.up[k]);
+
+/* Le personnage : ces améliorations te suivent dans toutes les zones. e : effet à chaque niveau, c : prix en euros */
+const ME={
+ v:{n:'Jambes',d:'Tu cours plus vite',e:[6.8,7.6,8.4,9.3,10.2,11.2,12.4,13.8,15.5],c:[8,40,160,700,3000,12000,45000,150000],f:e=>Math.round(e/6.8*100)+' %'},
+ b:{n:'Bras',d:'Tu portes une plus grande pile',e:[8,12,18,26,36,48,64,84,110],c:[4,18,70,280,1200,5000,20000,80000],f:e=>e+' plats'},
+ m:{n:'Mains',d:'Tu ramasses et tu poses plus vite',e:[1,1.4,1.9,2.6,3.5,5,7],c:[12,70,320,1600,8000,40000],f:e=>'×'+String(e).replace('.',',')},
+ f:{n:'Muscles',d:'Tes coups de levier coupent plus',e:[1,1.6,2.5,4,6,9,14],c:[6,35,180,900,5000,25000],f:e=>'×'+String(e).replace('.',',')},
+ h:{n:'Chef',d:'Ton aide aux machines et aux serveurs',e:[1.5,1.75,2,2.3,2.6,3],c:[25,150,900,6000,35000],f:e=>'×'+String(e).replace('.',',')},
+ a:{n:'Aimant',d:'Les billets viennent de plus loin',e:[0,2,4,7,18],c:[15,120,1000,9000],f:e=>['À tes pieds','2 m','4 m','7 m','Toute la zone'][[0,2,4,7,18].indexOf(e)]},
+ p:{n:'Charme',d:'Pourboires quand tu sers toi-même',e:[1,1.25,1.5,1.75,2,2.5],c:[20,140,1000,8000,50000],f:e=>e>1?'+'+Math.round((e-1)*100)+' %':'Aucun'}},MK=Object.keys(ME);
