@@ -280,7 +280,7 @@ const hud=()=>{if(!visit)tg0=target();{const a=$('hl').getBoundingClientRect(),g
  $('bVil').classList.toggle('dot',Object.keys(S.due).length>0);$('bTool').classList.toggle('dot',TL().some(k=>{const q=upC(k);return q&&q.s<=S.st&&S.money>=upCost(q)})||Object.keys(HIRE).some(k=>{const c=hireC(k);return c!==null&&B(HIRE[k].u)&&S.money>=c}));$('bBiz').classList.toggle('dot',S.def.some(d=>d.ok)||Object.keys(S.com).some(i=>S.com[i]<BMAX&&S.money>=cCost(+i)*3));if($('sTool').classList.contains('on'))tools(true);if($('sBiz').classList.contains('on'))biz(true)};
 
 /* ---------- Menus ---------- */
-const VER='27 décembre, n° 14';
+const VER='27 décembre, n° 15';
 const sheetOn=()=>!$('duel').hidden||!!document.querySelector('.sheet.on'),sheet=id=>{for(const e of document.querySelectorAll('.sheet'))e.classList.toggle('on',e.id===id&&!e.classList.contains('on'));if(id)$(id).scrollTop=0;if(id==='sTool')tools();if(id==='sVil')ville();if(id==='sBiz')biz();if(id==='sAmi'&&window.amis)amis()};
 const row=(b,s,r,c='')=>`<div class="row ${c}"><span><b>${b}</b>${s?`<small>${s}</small>`:''}</span>${r}</div>`;
 // Effet d'une amélioration, à un niveau et un renfort donnés
@@ -385,9 +385,9 @@ size();$('ver').textContent='MAGOT, version du '+VER;
  booted=true;welcome(!!s||(()=>{try{return!!localStorage.getItem('clairiere1')}catch(e){return false}})());if(!wait)own();if(APP&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});$('boot').remove();requestAnimationFrame(loop);setTimeout(daily,2500)}
 // Page restée ouverte pendant l'heure d'ouverture : on relit tout
 setInterval(()=>{if(OUV&&booted&&!wait&&!visit&&!S.test&&avantOuv(S)){save();location.reload()}},3000);
-// Changer de jeu : La Clairière est dans le dossier du dessus, sa partie est sur le même appareil
-try{if(!window.claude&&/\/magot\/$/.test(location.pathname.replace(/index\.html$/,''))&&localStorage.getItem('clairiere1'))$('clRow').hidden=false}catch(e){}
-$('clB').onclick=()=>{save();try{localStorage.setItem('jeu-clairiere',Date.now())}catch(e){}location.href='../'};
+// Changer de jeu : la page de choix est dans le dossier du dessus
+if(!window.claude&&/\/magot\/$/.test(location.pathname.replace(/index\.html$/,'')))$('clRow').hidden=false;
+$('clB').onclick=()=>{save();location.href='../'};
 // Choix « Récolte » oublié : on prévient quand on reste devant autre chose
 {let n=0,at=0;setInterval(()=>{const f=booted&&!visit&&!sheetOn()&&flt();$('bFlt').classList.toggle('sel',!!f);if(!f)return n=0;const o=near(nodes);n=o&&o.ty!==f&&dist(o,S)<1.9?n+1:0;if(n>=2&&Date.now()>at){at=Date.now()+9e3;n=0;toast('Tu ne récoltes que : '+NAME(f).toLowerCase()+'. Touche le bouton jaune !');$('bFlt').classList.remove('hop');void $('bFlt').offsetWidth;$('bFlt').classList.add('hop')}},700)}
 window.magot={buyShop,slvC,railC,buyRail,RL,hire,hireC,step,draw,target,stick,buyUp,lvl,upC,upCost,TL,cost,skip,zoom,evStart,offer,nodes,PADS,cCost,income,claim,bot(v){botPick=v},setK(k){K=k},get S(){return S},get OP(){return OP},get team(){return team},get Z(){return Z},get ev(){return ev},B,goVisit,leaveVisit,start,fresh,left$,lack,cap,pct,ren};

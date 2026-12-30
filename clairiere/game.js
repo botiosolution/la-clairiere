@@ -543,7 +543,7 @@ const welcome=had=>{if(window.claude||window.top!==window||/claude/.test(locatio
 const boot=d=>{const s=(d&&d.game)||read();start(s||fresh());booted=true;welcome(!!s);if(!hold)own();if(APP&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});$('boot').remove();requestAnimationFrame(loop);connect();setTimeout(daily,1800)};
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({game:pack()}));
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
-if(MAGOT_AT>0&&!window.claude){if(Date.now()>=MAGOT_AT)$('mgRow').hidden=false;$('mgB').onclick=()=>{save(true);try{localStorage.removeItem('jeu-clairiere')}catch(e){}location.href='magot/'};setInterval(()=>{if(versMagot()&&!document.hidden){save(true);location.replace('magot/')}},3000)}
+if(!window.claude){$('mgRow').hidden=false;$('mgB').onclick=()=>{save(true);location.href='../'}}
 window.clairiere={nx,step,stick,target,get S(){return S},get seen(){return seen},zones,get trees(){return trees},UP,TL,TRO,pct,legendI:()=>legend.i,offer,daily,gift,finds,COL,auto,rate,did,canGrow,get net(){return netSec},get shown(){return perSec()},get riding(){return rideOn},get tune(){return mStep},dog,get fx(){return{boost,combo,frenzy,bits:bits.length,pr}},frz(){combo=.99},bInfo,lvl,RG,enter,finale};
 if('serviceWorker'in navigator&&!window.claude&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

@@ -1,0 +1,35 @@
+'use strict';
+/* LA GROSSE DALLE : tous les réglages sont ici. Chaque zone est une chaîne : lame, tapis, machine, tapis, serveurs, clients. */
+// Débit (portions par seconde) de chaque maillon selon son niveau. Le plus lent décide de tout.
+const RATE=[0,.9,1.5,2.6,4.3,7,11];
+const PRICE=[.5,1,1.5,2,3],BAG=[8,12,18,28,42,64],RUN=[6.6,7.6,8.6,9.7,11];
+const PILE=[30,50,80,120,170,240,320],SLAB=[10,16,24,36,54,78,108],QMAX=[26,40,56,76,98,122,150];
+const TIER=[0,11,33,85,220,560,1450];// prix moyen d'un maillon, par niveau
+const CASHT=480,CASHG=1200;// secondes de ventes gardées pendant une absence : sans gérant, avec gérant
+const F=[1,3,6,12,60];// prix de vente de chaque zone, par rapport aux frites
+// Coûts réalistes : on part des prix de la zone 1, puis on tient compte de ce que le joueur gagne vraiment par seconde à ce moment-là
+const INC=[.25,.25,.45,1.2,3.1,7.3,16.8,26.4],PREV=a=>a?26.4*F[a-1]*.6:0,atTier=(c,a,t)=>c*(F[a]*INC[t]+PREV(a))/INC[t];
+const BL=['Levier à la main','Moteur','Lame affûtée','Double lame','Lame hydraulique','Lame de chantier','Lame laser'],TL=['Pas de tapis','Tapis','Tapis motorisé','Tapis large','Tapis rapide','Tapis turbo','Tapis en or'],SL=['Deux mains','Plateau','Grand plateau','Hotte','Hotte géante','Dos en béton'];
+const ZN=[
+ {n:'Frites',big:'Patate',raw:'frites',one:'cornets',the:'les frites',t1:'Tapis cru',t2:'Tapis cuit',m:'Friteuse',ml:['Petite friteuse','Friteuse de snack','Deux friteuses','Grandes friteuses','Trois friteuses','Friteuses industrielles','Friteuses en or'],s:'Sauce',sl:['Sans sauce','Ketchup','Mayo','Sauce samouraï','Cheddar fondu'],fire:'La friteuse brûle ! Va l’éteindre !',ok:'Feu éteint !',put:'Mets les frites dans la friteuse',cook:'Ça cuit…'},
+ {n:'Burgers',big:'Vache',raw:'steaks',one:'burgers',the:'les burgers',t1:'Tapis steaks',t2:'Tapis burgers',m:'Grill',ml:['Petit grill','Grill de snack','Deux grills','Grands grills','Trois grills','Grills industriels','Grills en or'],s:'Garniture',sl:['Pain et steak','Salade','Fromage','Bacon','Truffe'],fire:'Le grill est en feu ! Va l’éteindre !',ok:'Feu éteint !',put:'Mets les steaks sur le grill',cook:'Ça grille…'},
+ {n:'Citronnade',big:'Citron',raw:'quartiers',one:'gobelets',the:'la citronnade',t1:'Tapis citrons',t2:'Tapis gobelets',m:'Presse',ml:['Petite presse','Presse de snack','Deux presses','Grandes presses','Trois presses','Presses industrielles','Presses en or'],s:'Parfum',sl:['Nature','Menthe','Fraise','Pêche','Paillettes'],fire:'La presse fuit partout ! Va la réparer !',ok:'Fuite réparée !',put:'Mets les citrons dans la presse',cook:'Ça presse…'},
+ {n:'Sorbets',big:'Pastèque',raw:'morceaux',one:'sorbets',the:'les sorbets',t1:'Tapis pastèque',t2:'Tapis sorbets',m:'Sorbetière',ml:['Petite sorbetière','Sorbetière de snack','Deux sorbetières','Grandes sorbetières','Trois sorbetières','Sorbetières industrielles','Sorbetières en or'],s:'Coulis',sl:['Sans coulis','Fraise','Mangue','Pistache','Chocolat noir'],fire:'La sorbetière s’emballe ! Va la calmer !',ok:'Sorbetière calmée !',put:'Mets la pastèque dans la sorbetière',cook:'Ça gèle…'},
+ {n:'Drive',big:'Meule',raw:'fromage',one:'pizzas',the:'le drive',t1:'Tapis fromage',t2:'Tapis pizzas',m:'Four',ml:['Petit four','Four de snack','Deux fours','Grands fours','Trois fours','Fours industriels','Fours en or'],s:'Supplément',sl:['Fromage seul','Champignons','Chorizo','Œuf','Feuille d’or'],fire:'Le four brûle ! Va l’éteindre !',ok:'Feu éteint !',put:'Mets le fromage dans le four',cook:'Ça dore…'}];
+// x,z : place de la case. w : poids du prix. see : quand la case apparaît. n et l : textes, selon la zone A.
+const UP={
+ lame:{n:()=>'Lame',max:6,w:.9,x:7.4,z:-10.2,c1:4,l:()=>BL,see:()=>Z.sold>=8},
+ t1:{n:()=>ZN[A].t1,max:6,w:.8,x:2.6,z:-2.6,c1:9,l:()=>TL,see:()=>Z.up.lame>0},
+ fri:{n:()=>ZN[A].m,max:6,w:1.2,x:11.6,z:1.4,c1:11,l:()=>ZN[A].ml,see:()=>Z.up.lame>0},
+ t2:{n:()=>ZN[A].t2,max:6,w:.9,x:1.2,z:3.9,c1:20,l:()=>TL,see:()=>Z.up.caisse>0},
+ caisse:{n:()=>'Serveurs',max:6,w:1.1,x:-8.2,z:6.4,c1:14,l:()=>['Toi','Un serveur','Deux serveurs','Trois serveurs','Quatre serveurs','Cinq serveurs','Six champions'],see:()=>Z.up.t1>0},
+ foule:{n:()=>'Enseigne',max:6,w:1.1,x:-11.3,z:6.4,c1:8,l:()=>['Aucune','Pancarte','Enseigne','Grande enseigne','Néons','Néons géants','Visible de l’espace'],see:()=>Z.up.fri>0},
+ sauce:{n:()=>ZN[A].s,max:4,x:4.8,z:5.2,c:[0,30,130,420,1300],l:()=>ZN[A].sl,see:()=>Z.up.caisse>0},
+ sac:{n:()=>'Bras',max:5,x:-11.3,z:.4,c:[0,3,15,60,220,800],l:()=>SL,see:()=>Z.sold>=8},
+ pied:{n:()=>'Baskets',max:4,x:-8.2,z:.4,c:[0,12,55,200,750],l:()=>['Claquettes','Baskets','Bonnes baskets','Baskets à ressort','Rollers'],see:()=>A===0&&Z.up.t1>0},
+ ger:{n:()=>'Gérant',max:1,x:4.8,z:8.5,c:[0,260],l:()=>['Personne','Ramasse l’argent'],see:()=>Z.up.t2>0},
+ burg:{n:()=>A<4?ZN[A+1].n:'Le trône',max:1,x:9.6,z:9,c:[0,9000],l:()=>['Fermé',A<4?'Ouvrir la zone '+(A+2):'Roi de la dalle'],see:()=>Z.up.t2>0}};
+const UK=Object.keys(UP),LINES=['lame','t1','fri','t2','caisse','foule'];
+const r2=v=>{const p=10**Math.max(1,Math.floor(Math.log10(v))-1);return v<100?Math.round(v):Math.round(v/p)*p};
+const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max)return null;if(k==='burg'&&a===4)return 1e6;const t=k==='burg'?7:k==='ger'?3:k==='sauce'||k==='pied'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
+const rateL=(k,l)=>k==='fri'?[.5,...RATE.slice(1)][l]:k==='foule'?[.6,1.05,1.75,3,4.9,7.8,12][l]:RATE[l],rate=k=>rateL(k,Z.up[k]);

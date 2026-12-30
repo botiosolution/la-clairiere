@@ -53,7 +53,7 @@ const post=async(u,b,m='POST',tk)=>{const r=await fetch(u,{method:m,headers:{'Co
 const token=async()=>{if(net.tok&&Date.now()<net.exp)return net.tok;const j=await post('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{grant_type:'refresh_token',refresh_token:net.ref});net.tok=j.id_token;net.ref=j.refresh_token;net.exp=Date.now()+3e6;keepNet();return net.tok};
 const enc=o=>({fields:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?{stringValue:v}:{integerValue:String(Math.round(v))}]))}),dec=d=>{const o={id:d.name.split('/').pop()};for(const k in d.fields||{}){const v=d.fields[k];o[k]=v.stringValue!==undefined?v.stringValue:Number(v.integerValue!==undefined?v.integerValue:v.doubleValue)}return o};
 const fs=async(m,p,b)=>post('https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents'+p,b,m,await token());
-const hitsOf=async uid=>(await fs('POST',':runQuery',{structuredQuery:{from:[{collectionId:'hits'}],where:{fieldFilter:{field:{fieldPath:'to'},op:'EQUAL',value:{stringValue:uid}}}}})).filter(r=>r.document).map(r=>dec(r.document));
+const hitsOf=async uid=>(await fs('POST',':runQuery',{structuredQuery:{from:[{collectionId:'hits'}],where:{fieldFilter:{field:{fieldPath:'to'},op:'EQUAL',value:{stringValue:uid}}}}})).filter(r=>r.document).map(r=>dec(r.document)).filter(h=>!h.dal);
 const obj=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'?o:{}}catch(e){return{}}},raws=o=>{const q={};for(const t of RK){const n=Math.floor(+o[t]);if(n>0&&n<1e12)q[t]=n}return q};
 /* heure du serveur : les téléphones ne sont pas tous à la même heure */
 let off=0;const srv=()=>Date.now()+off,clock=r=>{const t=r&&Date.parse(r.updateTime);if(t)off=t-Date.now()};

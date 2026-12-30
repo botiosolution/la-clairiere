@@ -1,10 +1,9 @@
-# La Clairière
+# Tycoon Déconne
 
-Jeu mobile 3D de type arcade idle : d'une vieille hache à une île privée.
+Des petits jeux 3D pour téléphone, sans installation ni publicité. La page d'accueil sert à choisir son jeu.
 
-- `index.html` : page et menus
-- `game.js` : tout le jeu (les réglages d'équilibrage sont en haut)
-- `sw.js`, `manifest.json` : installation sur l'écran d'accueil et jeu hors connexion
-- `three.min.js` : moteur 3D three.js r128 (licence MIT)
+- `dalle/` : La Grosse Dalle
+- `magot/` : MAGOT
+- `clairiere/` : La Clairière
 
-Sur iPhone : ouvrir dans Safari, Partager, « Sur l'écran d'accueil ».
+Chaque partie est enregistrée sur l'appareil.
