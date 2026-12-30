@@ -4,7 +4,7 @@
 const RATE=[0,.9,1.5,2.6,4.3,7,11];
 const PRICE=[.5,1,1.5,2,3];
 const PILE=[30,50,80,120,170,240,320],SLAB=[10,16,24,36,54,78,108],QMAX=[26,40,56,76,98,122,150];
-const TIER=[0,11,33,85,220,560,1450];// prix moyen d'un maillon, par niveau
+const TIER=[0,10,27,70,165,370,820];// prix moyen d'un maillon, par niveau
 const CASHT=480,CASHG=1200;// secondes de ventes gardées pendant une absence : sans gérant, avec gérant
 const F=[1,3,6,12,60];// prix de vente de chaque zone, par rapport aux frites
 // Coûts réalistes : on part des prix de la zone 1, puis on tient compte de ce que le joueur gagne vraiment par seconde à ce moment-là
@@ -24,9 +24,9 @@ const UP={
  t2:{n:()=>ZN[A].t2,max:6,w:.9,x:1.2,z:3.9,c1:20,l:()=>TL,see:()=>Z.up.caisse>0},
  caisse:{n:()=>'Serveurs',max:6,w:1.1,x:-8.2,z:6.4,c1:14,l:()=>['Toi','Un serveur','Deux serveurs','Trois serveurs','Quatre serveurs','Cinq serveurs','Six champions'],see:()=>Z.up.t1>0},
  foule:{n:()=>'Enseigne',max:6,w:1.1,x:-11.3,z:6.4,c1:8,l:()=>['Aucune','Pancarte','Enseigne','Grande enseigne','Néons','Néons géants','Visible de l’espace'],see:()=>Z.up.fri>0},
- sauce:{n:()=>ZN[A].s,max:4,x:4.8,z:5.2,c:[0,30,130,420,1300],l:()=>ZN[A].sl,see:()=>Z.up.caisse>0},
+ sauce:{n:()=>ZN[A].s,max:4,x:4.8,z:5.2,c:[0,25,100,300,850],l:()=>ZN[A].sl,see:()=>Z.up.caisse>0},
  ger:{n:()=>'Gérant',max:1,x:4.8,z:8.5,c:[0,260],l:()=>['Personne','Ramasse l’argent'],see:()=>Z.up.t2>0},
- burg:{n:()=>A<4?ZN[A+1].n:'Le trône',max:1,x:9.6,z:9,c:[0,9000],l:()=>['Fermé',A<4?'Ouvrir la zone '+(A+2):'Roi de la dalle'],see:()=>Z.up.t2>0}};
+ burg:{n:()=>A<4?ZN[A+1].n:'Le trône',max:1,x:9.6,z:9,c:[0,4500],l:()=>['Fermé',A<4?'Ouvrir la zone '+(A+2):'Roi de la dalle'],see:()=>Z.up.t2>0}};
 const UK=Object.keys(UP),LINES=['lame','t1','fri','t2','caisse','foule'];
 const r2=v=>{const p=10**Math.max(1,Math.floor(Math.log10(v))-1);return v<100?Math.round(v):Math.round(v/p)*p};
 const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max)return null;if(k==='burg'&&a===4)return 1e6;const t=k==='burg'?7:k==='ger'?3:k==='sauce'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
