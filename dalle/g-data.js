@@ -20,7 +20,7 @@ const ZN=[
 const UP={
  lame:{n:()=>'Lame',max:6,w:.9,x:7.4,z:-10.2,c1:4,l:()=>BL,see:()=>Z.sold>=8},
  t1:{n:()=>ZN[A].t1,max:6,w:.8,x:2.6,z:-2.6,c1:9,l:()=>TL,see:()=>Z.up.lame>0},
- fri:{n:()=>ZN[A].m,max:6,w:1.2,x:11.6,z:1.4,c1:11,l:()=>ZN[A].ml,see:()=>Z.up.lame>0},
+ fri:{n:()=>ZN[A].m,max:6,w:1.2,x:11.6,z:.9,c1:11,l:()=>ZN[A].ml,see:()=>Z.up.lame>0},
  t2:{n:()=>ZN[A].t2,max:6,w:.9,x:1.2,z:3.9,c1:20,l:()=>TL,see:()=>Z.up.caisse>0},
  caisse:{n:()=>'Serveurs',max:6,w:1.1,x:-8.2,z:6.4,c1:14,l:()=>['Toi','Un serveur','Deux serveurs','Trois serveurs','Quatre serveurs','Cinq serveurs','Six champions'],see:()=>Z.up.t1>0},
  foule:{n:()=>'Enseigne',max:6,w:1.1,x:-11.3,z:6.4,c1:8,l:()=>['Aucune','Pancarte','Enseigne','Grande enseigne','Néons','Néons géants','Visible de l’espace'],see:()=>Z.up.fri>0},
