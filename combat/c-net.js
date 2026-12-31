@@ -13,7 +13,7 @@ let dec_=0,rtt=1e9;const srv=()=>Date.now()+dec_;
 const ecris=async f=>{await token();const a=Date.now(),r=await fdb('PATCH','/players/'+net.uid+'?'+Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&'),enc(f)),b=Date.now();if(b-a<rtt&&r&&r.updateTime){rtt=b-a;dec_=Date.parse(r.updateTime)-(a+b)/2}return r};
 const lis=async(uid,ch)=>dec(await fdb('GET','/players/'+uid+'?mask.fieldPaths='+ch));
 let saT=0;const publie=async()=>{await ecris({name:net.name,kc:S.c,kv:S.w,kw:S.dw,ka:srv()});if(Date.now()>saT){saT=Date.now()+18e4;sauve();await fdb('PATCH','/cities/'+net.uid+'?updateMask.fieldPaths=combat',enc({combat:localStorage.getItem(KEY)||''}))}};
-const tirePotes=async()=>{net.p=((await fdb('GET','/players?pageSize=60')).documents||[]).map(dec).filter(p=>!FANT.includes(p.id)&&p.ka>0)};
+const tirePotes=async()=>{net.p=((await fdb('GET','/players?pageSize=60')).documents||[]).map(dec).filter(p=>!FANT.includes(p.id)&&p.name&&p.ka>0)};
 const erreur=e=>{if(/TOKEN|USER_NOT|USER_DIS/.test(e.message)){net.uid='';net.err='Reconnecte-toi.'}else net.err='Pas de réseau pour l’instant.'};
 let puT=0;const synchro=async force=>{if(!canNet||!net.uid||document.hidden||B||!force&&Date.now()<puT)return;puT=Date.now()+6e4;try{await publie();net.err=''}catch(e){erreur(e)}};setInterval(synchro,5000);setTimeout(()=>synchro(1),1500);
 const netScore=()=>{puT=Date.now()+3000};
