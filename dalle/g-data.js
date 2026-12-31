@@ -27,6 +27,8 @@ const UP={
  sauce:{n:()=>ZN[A].s,max:4,x:4.8,z:5.2,c:[0,25,100,300,850],l:()=>ZN[A].sl,see:()=>Z.up.caisse>0},
  ger:{n:()=>'Gérant',max:1,x:4.8,z:8.5,c:[0,260],l:()=>['Personne','Ramasse l’argent'],see:()=>Z.up.t2>0},
  burg:{n:()=>A<4?ZN[A+1].n:'Le trône',max:1,x:9.6,z:9,c:[0,4500],l:()=>['Fermé',A<4?'Ouvrir la zone '+(A+2):'Roi de la dalle'],see:()=>Z.up.t2>0}};
+/* la carte : le nom du plat selon l'amélioration (sauce, garniture, parfum…), et son prix de vente */
+const PLAT=[['Frites simples','Frites ketchup','Frites mayo','Frites samouraï','Frites cheddar'],['Burger simple','Burger salade','Burger fromage','Burger bacon','Burger truffe'],['Citronnade nature','Citronnade menthe','Citronnade fraise','Citronnade pêche','Citronnade à paillettes'],['Sorbet nature','Sorbet fraise','Sorbet mangue','Sorbet pistache','Sorbet chocolat'],['Pizza fromage','Pizza champignons','Pizza chorizo','Pizza à l’œuf','Pizza feuille d’or']],prixV=(a,l)=>Math.round(PRICE[l]*F[a]*100)/100;
 const UK=Object.keys(UP),LINES=['lame','t1','fri','t2','caisse','foule'];
 const r2=v=>{const p=10**Math.max(1,Math.floor(Math.log10(v))-1);return v<100?Math.round(v):Math.round(v/p)*p};
 const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max)return null;if(k==='burg'&&a===4)return 1e6;const t=k==='burg'?7:k==='ger'?3:k==='sauce'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
