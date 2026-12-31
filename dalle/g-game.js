@@ -62,8 +62,8 @@ const zstep=dt=>{const a=zi;
 /* place à l'arrivée, en comptant ce qu'on a déjà en main. Ce qu'on tient peut toujours être posé, même si c'est plein */
 const roomIn=()=>Math.max(0,Math.floor(inC()-Z.inn-Z.raw)),roomServe=()=>jam.cash||jam.side?0:Math.max(0,Z.queue-Z.cone),roomOut=()=>{const q=S.z[zi+1];return Math.max(0,roomServe(),L_('caisse')?Math.floor(cntC()-Z.cnt-Z.cone):0,q?Math.floor(SLAB[q.up.caisse]-q.side-Z.cone):0)};
 /* on ne prend quelque chose que si on s'arrête un court instant : en passant, on ne ramasse rien. Poser et servir restent immédiats */
-let stay=0;const STAY=.3;
-const hands=dt=>{const x=S.x,z=S.z_;pickT+=dt;stay=moving?0:stay+dt;const arr=stay>=STAY;const sp_=Math.max(.02,.6/bagC())/meV('m'),load=Z.raw+Z.cone+Z.car;
+let stay=0,vite=false;const STAY=.08;
+const hands=dt=>{const x=S.x,z=S.z_;pickT+=dt;stay=moving&&vite?0:stay+dt;const arr=stay>=STAY;const sp_=Math.max(.02,.6/bagC())/meV('m'),load=Z.raw+Z.cone+Z.car;
  /* comptoir : on y pose ce qu'on apporte, ou on y prend des plats pour les servir soi-même */
  const nC=near(...PLACE.cnt,2.9);if(!nC)cntM='';else if(!cntM)cntM=Z.cone>0?'pose':'prend';
  if(pickT>=sp_){let n=Math.max(1,Math.floor(pickT/sp_));pickT=0;const rr=Math.min(bagC()-Z.raw,roomIn()),rc=Math.min(bagC()-Z.cone,roomOut()),rs=Math.min(bagC()-Z.cone,roomServe()),me_=[x,2+load*.1,z];
@@ -98,7 +98,7 @@ addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;let x=e.clientX-s
 const up=e=>{if(e.pointerId!==pid)return;pid=null;stick.x=stick.z=0;st.style.display='none'};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 const typing=e=>e.target&&/INPUT|TEXTAREA/.test(e.target.tagName);addEventListener('keydown',e=>{if(!typing(e))keys[e.key.toLowerCase()]=1});addEventListener('keyup',e=>delete keys[e.key.toLowerCase()]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
 const kd=(...a)=>a.some(k=>keys[k])?1:0,CA=0;// CA : la caméra regarde un peu de côté
-const move=dt=>{let x=stick.x+kd('arrowright','d')-kd('arrowleft','q','a'),y=stick.z+kd('arrowdown','s')-kd('arrowup','z','w');const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}moving=l>.08;if(!moving)return;const c=Math.cos(CA),s=Math.sin(CA),v=meV('v')*dt,wx=x*c+y*s,wz=-x*s+y*c;S.x+=wx*v;S.z_+=wz*v;for(let i=0;i<3;i++)if(fryers[i].g.visible){const dx=S.x-FX[i],dz=S.z_+2.4;if(Math.abs(dx)<1.95&&Math.abs(dz)<1.8){if(1.95-Math.abs(dx)<1.8-Math.abs(dz))S.x=FX[i]+Math.sign(dx||1)*1.95;else S.z_=-2.4+Math.sign(dz||1)*1.8}}S.x=clamp(S.x,S.a>0?-99:-15.8,S.z[S.a+1]?99:15.9);S.z_=clamp(S.z_,-11,10.6);
+const move=dt=>{let x=stick.x+kd('arrowright','d')-kd('arrowleft','q','a'),y=stick.z+kd('arrowdown','s')-kd('arrowup','z','w');const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}moving=l>.08;vite=l>.55;if(!moving)return;const c=Math.cos(CA),s=Math.sin(CA),v=meV('v')*dt,wx=x*c+y*s,wz=-x*s+y*c;S.x+=wx*v;S.z_+=wz*v;for(let i=0;i<3;i++)if(fryers[i].g.visible){const dx=S.x-FX[i],dz=S.z_+2.4;if(Math.abs(dx)<1.95&&Math.abs(dz)<1.8){if(1.95-Math.abs(dx)<1.8-Math.abs(dz))S.x=FX[i]+Math.sign(dx||1)*1.95;else S.z_=-2.4+Math.sign(dz||1)*1.8}}S.x=clamp(S.x,S.a>0?-99:-15.8,S.z[S.a+1]?99:15.9);S.z_=clamp(S.z_,-11,10.6);
  if(simAll)return;if(S.x>W/2)cross(1);else if(S.x<-W/2)cross(-1);
  const a=Math.atan2(wx,wz);let d=a-me.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));me.g.rotation.y+=d*Math.min(1,dt*14);mph+=v*1.7};
 /* ---------- Apparence selon les niveaux ---------- */
