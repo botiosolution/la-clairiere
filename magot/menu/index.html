@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><base href="/la-clairiere/"><title>Tycoon Déconne</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Choisis ton jeu.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tycoon Déconne"><meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--t:"Lilita One",Nunito,system-ui,sans-serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#ffd23f}body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#20140c;font:800 15px/1.25 Nunito,system-ui,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 10px) 18px calc(env(safe-area-inset-bottom,0px) + 20px)}
+main{max-width:430px;margin:auto}.logo{display:block;width:100%;height:auto;overflow:visible}h1{font:400 30px var(--t);margin:4px 0 12px}
+.k{position:relative;display:block;height:140px;border-radius:20px;overflow:hidden;background:#333 center/cover;margin-bottom:13px;border:4px solid #20140c;color:#fff;text-decoration:none}.k:active{transform:scale(.98)}.k:focus-visible{outline:4px solid #e23b2e;outline-offset:2px}
+.k div{position:absolute;inset:auto 0 0 0;padding:6px 10px;background:#20140cdd;display:flex;justify-content:space-between;align-items:center;gap:10px}.k b{font:400 21px/1.05 var(--t);display:block}.k i{flex:none;font:400 17px var(--t);background:#fff;color:#20140c;border-radius:11px;padding:8px 14px}.k .n{background:#e23b2e;color:#fff}
+.t{text-align:center;margin:14px 0}button{display:block;margin:0 auto;min-height:44px;font:400 17px var(--t);color:#fff;background:#20140c;border:0;border-radius:12px;padding:8px 18px}#ins{background:#fff8dc;border-radius:16px;padding:12px 16px;margin-top:12px}#ins ol{margin:6px 0;padding-left:22px}[hidden]{display:none!important}
+@media(min-width:820px){main{max-width:1040px}.logo{max-width:430px;margin:auto}h1{text-align:center}#jeux{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.k{height:240px}}
+</style></head><body><main>
+<svg class="logo" role="img" aria-label="Tycoon Déconne" viewBox="0 0 354 262"><g fill="none" stroke="#20140c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#c98a45" d="M118 92C96 118 92 170 128 188c30 16 88 14 112-8 22-22 18-68-6-90-26-26-88-28-116 2Z"/>
+<path fill="#fff" d="M147 112c-10 4-12 26 2 28 16 2 20-26-2-28ZM205 104c-18 0-22 36 2 38 24 0 22-38-2-38Z"/><path fill="#20140c" d="M152 124l2 5M199 119l-3 4"/>
+<path fill="#7a1c14" d="M150 158c18 12 44 8 62-6-2 26-50 34-62 6Z"/><path fill="#fff" d="M172 164l1 9 11-1-1-9Z"/>
+<path fill="#ffef5a" d="M172 72l-14-42 24 18 10-28 14 26 26-16-10 46c-14 4-36 4-50-4Z"/>
+<path d="M100 150c-22 4-34-8-42-24M252 132c18-2 30-12 34-30M52 118l6 9 9-7M280 94l5 9 10-5"/><path d="M146 194l-6 16h-12M216 192l8 16h12"/><path d="M118 122l5 3M232 160l5 2M128 172l4-3"/></g>
+<g font-family="Lilita One, sans-serif" text-anchor="middle" paint-order="stroke" stroke="#20140c" stroke-linejoin="round"><text transform="translate(108 58) rotate(-9)" font-size="56" fill="#fff" stroke-width="10">TYCOON</text><text transform="translate(190 252) rotate(4) scale(1.12 1)" font-size="78" fill="#e23b2e" stroke-width="12">DÉCONNE</text></g></svg>
+<h1>Choisis ton jeu</h1>
+<div id="jeux">
+<a class="k" href="magot/dalle/" style="background-image:url(img/dalle.jpg)"><div><span><b>La Grosse Dalle</b><span id="pd">Nourris des affamés</span></span><i class="n" id="nd">Nouveau</i></div></a>
+<a class="k" href="magot/" style="background-image:url(img/magot.jpg)"><div><span><b>MAGOT</b><span id="pm">Du caillou à la fusée</span></span><i>Jouer</i></div></a>
+<a class="k" href="magot/clairiere/" style="background-image:url(img/clairiere.jpg)"><div><span><b>La Clairière</b><span id="pc">Coupe, vends, recommence</span></span><i>Jouer</i></div></a>
+</div>
+<p class="t">D’autres conneries arrivent</p>
+<button id="bi" hidden>Installer en plein écran</button><div id="ins" hidden></div>
+</main><script>
+try{sessionStorage.menu=1}catch(e){}
+{const $=i=>document.getElementById(i),lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},hm=s=>{const m=Math.floor(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const d=lire('dalle1'),m=lire('magot1'),c=lire('clairiere1');
+if(d&&d.time){$('pd').textContent=d.end?'Roi de la dalle en '+hm(d.end):'Zone '+(d.z?d.z.length:1)+' sur 5, '+hm(d.time)+' de jeu';$('nd').textContent='Jouer'}
+if(m&&m.time)$('pm').textContent='Étape '+((m.st||0)+1)+' sur 12, '+hm(m.time)+' de jeu';
+if(c)$('pc').textContent='Ta forêt t’attend';
+const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+if(!app&&matchMedia('(pointer:coarse)').matches){$('bi').hidden=false;$('bi').onclick=()=>{const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('ins').innerHTML='<ol>'+(ios?['Ouvre cette page dans Safari.','Touche Partager, le carré avec une flèche.','Choisis « Sur l’écran d’accueil », puis « Ajouter ».']:['Ouvre le menu ⋮ du navigateur.','Choisis « Ajouter à l’écran d’accueil ».']).map(x=>'<li>'+x+'</li>').join('')+'</ol>Tu as déjà une ancienne icône ? Garde-la : tes parties sont dedans, et elle ouvre aussi ce menu.';$('ins').hidden=!$('ins').hidden;if(!$('ins').hidden)$('ins').scrollIntoView({block:'end'})}}
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>

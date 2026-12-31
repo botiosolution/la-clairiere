@@ -387,7 +387,7 @@ size();$('ver').textContent='MAGOT, version du '+VER;
 setInterval(()=>{if(OUV&&booted&&!wait&&!visit&&!S.test&&avantOuv(S)){save();location.reload()}},3000);
 // Changer de jeu : la page de choix est dans le dossier du dessus
 if(!window.claude&&/\/magot\/$/.test(location.pathname.replace(/index\.html$/,'')))$('clRow').hidden=false;
-$('clB').onclick=()=>{save();location.href='../'};
+$('clB').onclick=()=>{save();location.href=APP?'menu/':'../'};
 // Choix « Récolte » oublié : on prévient quand on reste devant autre chose
 {let n=0,at=0;setInterval(()=>{const f=booted&&!visit&&!sheetOn()&&flt();$('bFlt').classList.toggle('sel',!!f);if(!f)return n=0;const o=near(nodes);n=o&&o.ty!==f&&dist(o,S)<1.9?n+1:0;if(n>=2&&Date.now()>at){at=Date.now()+9e3;n=0;toast('Tu ne récoltes que : '+NAME(f).toLowerCase()+'. Touche le bouton jaune !');$('bFlt').classList.remove('hop');void $('bFlt').offsetWidth;$('bFlt').classList.add('hop')}},700)}
 window.magot={buyShop,slvC,railC,buyRail,RL,hire,hireC,step,draw,target,stick,buyUp,lvl,upC,upCost,TL,cost,skip,zoom,evStart,offer,nodes,PADS,cCost,income,claim,bot(v){botPick=v},setK(k){K=k},get S(){return S},get OP(){return OP},get team(){return team},get Z(){return Z},get ev(){return ev},B,goVisit,leaveVisit,start,fresh,left$,lack,cap,pct,ren};
