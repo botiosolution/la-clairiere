@@ -61,16 +61,18 @@ const zstep=dt=>{const a=zi;
  if(on)hands(dt)};
 /* place à l'arrivée, en comptant ce qu'on a déjà en main. Ce qu'on tient peut toujours être posé, même si c'est plein */
 const roomIn=()=>Math.max(0,Math.floor(inC()-Z.inn-Z.raw)),roomServe=()=>jam.cash||jam.side?0:Math.max(0,Z.queue-Z.cone),roomOut=()=>{const q=S.z[zi+1];return Math.max(0,roomServe(),L_('caisse')?Math.floor(cntC()-Z.cnt-Z.cone):0,q?Math.floor(SLAB[q.up.caisse]-q.side-Z.cone):0)};
-const hands=dt=>{const x=S.x,z=S.z_;pickT+=dt;const sp_=Math.max(.02,.6/bagC())/meV('m'),load=Z.raw+Z.cone+Z.car;
+/* on ne prend quelque chose que si on s'arrête un court instant : en passant, on ne ramasse rien. Poser et servir restent immédiats */
+let stay=0;const STAY=.3;
+const hands=dt=>{const x=S.x,z=S.z_;pickT+=dt;stay=moving?0:stay+dt;const arr=stay>=STAY;const sp_=Math.max(.02,.6/bagC())/meV('m'),load=Z.raw+Z.cone+Z.car;
  /* comptoir : on y pose ce qu'on apporte, ou on y prend des plats pour les servir soi-même */
  const nC=near(...PLACE.cnt,2.9);if(!nC)cntM='';else if(!cntM)cntM=Z.cone>0?'pose':'prend';
  if(pickT>=sp_){let n=Math.max(1,Math.floor(pickT/sp_));pickT=0;const rr=Math.min(bagC()-Z.raw,roomIn()),rc=Math.min(bagC()-Z.cone,roomOut()),rs=Math.min(bagC()-Z.cone,roomServe()),me_=[x,2+load*.1,z];
-  if(x>-12.6&&x<2.2&&z<-2.1&&z>-11.4&&!near(4,-9.6,1.9)&&Z.pile>=1&&rr>0){n=Math.min(n,rr,Math.floor(Z.pile));Z.pile-=n;Z.raw+=n;throwIt('r',[x-1,1,z-1.5],me_);beep(330+load*6,.05,'sine',.05)}
+  if(arr&&x>-12.6&&x<2.2&&z<-2.1&&z>-11.4&&!near(4,-9.6,1.9)&&Z.pile>=1&&rr>0){n=Math.min(n,rr,Math.floor(Z.pile));Z.pile-=n;Z.raw+=n;throwIt('r',[x-1,1,z-1.5],me_);beep(330+load*6,.05,'sine',.05)}
   else if(near(...PLACE.in,3)&&Z.raw>=1){n=Math.min(n,Z.raw);Z.raw-=n;Z.inn+=n;throwIt('r',me_,[PLACE.in[0],1,PLACE.in[1]]);beep(280,.05,'sine',.05)}
-  else if(near(...PLACE.out,2.9)&&Z.out>=1&&rc>0){n=Math.min(n,rc,Math.floor(Z.out));Z.out-=n;Z.cone+=n;throwIt('c',[PLACE.out[0],1,PLACE.out[1]],me_);beep(420+load*6,.05,'sine',.05)}
+  else if(arr&&near(...PLACE.out,2.9)&&Z.out>=1&&rc>0){n=Math.min(n,rc,Math.floor(Z.out));Z.out-=n;Z.cone+=n;throwIt('c',[PLACE.out[0],1,PLACE.out[1]],me_);beep(420+load*6,.05,'sine',.05)}
   else if(Z.car>=1&&near(-9.3,3.45,3)){n=Math.min(n,Z.car);Z.car-=n;Z.side+=n;beep(420,.05,'sine',.05)}
   else if(Z.cone>=1&&z>8.4&&x>-11&&x<5&&Z.queue>=1&&!jam.cash&&!jam.side){n=sell(Math.min(n,Z.cone),meV('p'));Z.cone-=n;S.hs+=n;if(n)throwIt('c',me_,[x+(R()-.5)*5,1.6,12.8])}
-  else if(nC&&cntM==='prend'&&z<8.4&&Z.cnt>=1&&rs>0){n=Math.min(n,rs,Math.floor(Z.cnt));Z.cnt-=n;Z.cone+=n;throwIt('c',[PLACE.cnt[0],1,PLACE.cnt[1]],me_);beep(420+load*6,.05,'sine',.05)}
+  else if(arr&&nC&&cntM==='prend'&&z<8.4&&Z.cnt>=1&&rs>0){n=Math.min(n,rs,Math.floor(Z.cnt));Z.cnt-=n;Z.cone+=n;throwIt('c',[PLACE.cnt[0],1,PLACE.cnt[1]],me_);beep(420+load*6,.05,'sine',.05)}
   else if(Z.cone>=1&&L_('caisse')&&nC&&cntM==='pose'){n=Math.min(n,Z.cone);Z.cone-=n;Z.cnt+=n;throwIt('c',me_,[PLACE.cnt[0],1,PLACE.cnt[1]])}}
  const am=meV('a');if(Z.cash>0&&z>7.3-am&&x>-11.5-am&&x<5.2+am){payT+=dt;if(payT>.25){payT=0;collect()}}
  /* achat : on s'arrête sur la case ; après un achat, il faut bouger avant de repayer au même endroit */
@@ -105,7 +107,7 @@ const dress=()=>{dressZone(A,S.z.length-1);const l=L_('lame');blades[1].visible=
 /* ---------- Étiquettes ---------- */
 const labs={};const lab=(id,yes,x,y,z,t,w)=>{let e=labs[id];if(!yes){if(e)e.style.display='none';return}if(!e){e=labs[id]=document.createElement('div');$('lb').append(e)}if(e.textContent!==t)e.textContent=t;const c=w?'w':'';if(e.className!==c)e.className=c;const v=V(x,y,z).project(cam);e.style.display=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'block':'none';e.style.transform=`translate(${((v.x+1)/2*innerWidth).toFixed(1)}px,${((1-v.y)/2*innerHeight).toFixed(1)}px) translate(-50%,-50%)`};
 /* ---------- Que faire ? ---------- */
-const goal=()=>{const z=ZN[A],go=k=>[UP[k].x,UP[k].z];if(Z.cash>0&&Z.sold<30)return['Ramasse les billets !',1.5,9.4];if(Z.sold<8){if(jam.side&&A)return['Attends : il manque des '+ZN[A-1].one+' de la zone '+ZN[A-1].n];if(Z.cone>0)return[A===4?'Sers les voitures à la barrière':'Sers la foule à la barrière',-1,10];if(Z.out>=4||Z.out>=1&&Z.raw+Z.inn<1)return['Prends les '+z.one,...PLACE.out];if(Z.raw>=bagC()||Z.raw>0&&(Z.pile<1||roomIn()<1))return[z.put,...PLACE.in];if(Z.inn>=4)return[z.cook,...PLACE.out];if(Z.pile>=2)return['Ramasse des '+z.raw,-1,-4];return['Reste au levier pour couper',4,-9.6]}
+const goal=()=>{const z=ZN[A],go=k=>[UP[k].x,UP[k].z];if(Z.cash>0&&Z.sold<30)return['Ramasse les billets !',1.5,9.4];if(Z.sold<8){if(jam.side&&A)return['Attends : il manque des '+ZN[A-1].one+' de la zone '+ZN[A-1].n];if(Z.cone>0)return[A===4?'Sers les voitures à la barrière':'Sers la foule à la barrière',-1,10];if(Z.out>=4||Z.out>=1&&Z.raw+Z.inn<1)return['Arrête-toi pour prendre les '+z.one,...PLACE.out];if(Z.raw>=bagC()||Z.raw>0&&(Z.pile<1||roomIn()<1))return[z.put,...PLACE.in];if(Z.inn>=4)return[z.cook,...PLACE.out];if(Z.pile>=2)return['Arrête-toi dans le tas pour ramasser',-1,-4];return['Reste au levier pour couper',4,-9.6]}
  if(!A&&S.money>=4&&MK.every(k=>!S.me[k]))return['Touche « Mon perso » pour devenir plus fort'];
  if(RT[A].bz)return['Réveille le gérant !',1.4,10.2];if(naps()&&naps()>=L_('caisse')/2)return['Tes serveurs glandent : va les voir !',14.2,7.6];
  if(!L_('lame'))return['Achète le moteur de la lame',...go('lame')];if(!L_('t1'))return['Achète le premier tapis',...go('t1')];if(!L_('caisse'))return['Embauche un serveur',...go('caisse')];if(!L_('t2'))return['Achète le deuxième tapis',...go('t2')];if(A&&jam.side)return['Il manque des '+ZN[A-1].one+' : améliore la zone '+ZN[A-1].n];if(S.end)return['Tu es le roi de la dalle'];if(!L_('ger')&&S.money>=upCost('ger'))return['Embauche un gérant : il ramasse l’argent',...go('ger')];const b=upCost('burg');if(b!==null&&S.money>=b)return[A<4?'Ouvre la zone '+ZN[A+1].n+' !':'Achète le trône !',...go('burg')];if(Z.cone>0&&Z.queue>0)return['Sers les clients à la barrière',-1,10];if(jam.cnt&&Z.queue>10)return['Le comptoir est plein : prends des '+ZN[A].one+' et sers',...PLACE.cnt];return['Améliore ce qui bloque']};
