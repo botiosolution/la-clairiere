@@ -6,6 +6,7 @@ const PRICE=[.5,1,1.5,2,3];
 const PILE=[30,50,80,120,170,240,320,420,540,680],SLAB=[10,16,24,36,54,78,108,140,180,230],QMAX=[26,40,56,76,98,122,150,180,210,240];
 const TIER=[0,10,27,70,165,370,820,1900,4300,9500];// prix moyen d'un maillon, par niveau
 const CASHT=480,CASHG=1200;// secondes de ventes gardées pendant une absence : sans gérant, avec gérant
+const ABSV=.25,ABSM=[120,300];// absence : vitesse, et secondes de ventes au maximum sans gérant, avec gérant
 const F=[1,3,6,12,30];// prix de vente de chaque zone, par rapport aux frites
 // Coûts réalistes : on part des prix de la zone 1, puis on tient compte de ce que le joueur gagne vraiment par seconde à ce moment-là
 const INC=[.25,.25,.45,1.2,3.1,7.3,16.8,26.4,45,75],PREV=a=>a?RATE[4+a]*1.8*F.slice(0,a).reduce((x,y)=>x+y):0,DUR=[1.1,1.75,1.7,1.6,1.6],atTier=(c,a,t)=>c*DUR[a]*(F[a]*INC[t]+PREV(a))/INC[t];// DUR : les zones suivantes demandent plus de temps
