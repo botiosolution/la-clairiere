@@ -11,7 +11,7 @@ main{max-width:430px;margin:auto}.logo{display:block;width:100%;height:auto;over
 .k{position:relative;display:block;height:140px;border-radius:20px;overflow:hidden;background:#333 center/cover;margin-bottom:13px;border:4px solid #20140c;color:#fff;text-decoration:none}.k:active{transform:scale(.98)}.k:focus-visible{outline:4px solid #e23b2e;outline-offset:2px}
 .k div{position:absolute;inset:auto 0 0 0;padding:6px 10px;background:#20140cdd;display:flex;justify-content:space-between;align-items:center;gap:10px}.k b{font:400 21px/1.05 var(--t);display:block}.k i{flex:none;font:400 17px var(--t);background:#fff;color:#20140c;border-radius:11px;padding:8px 14px}.k .n{background:#e23b2e;color:#fff}
 .t{text-align:center;margin:14px 0}button{display:block;margin:0 auto;min-height:44px;font:400 17px var(--t);color:#fff;background:#20140c;border:0;border-radius:12px;padding:8px 18px}#ins{background:#fff8dc;border-radius:16px;padding:12px 16px;margin-top:12px}#ins ol{margin:6px 0;padding-left:22px}[hidden]{display:none!important}
-@media(min-width:820px){main{max-width:1040px}.logo{max-width:430px;margin:auto}h1{text-align:center}#jeux{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.k{height:240px}}
+@media(min-width:820px){main{max-width:1040px}.logo{max-width:430px;margin:auto}h1{text-align:center}#jeux{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.k{height:240px}}
 </style></head><body><main>
 <svg class="logo" role="img" aria-label="Tycoon Déconne" viewBox="0 0 354 262"><g fill="none" stroke="#20140c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path fill="#c98a45" d="M118 92C96 118 92 170 128 188c30 16 88 14 112-8 22-22 18-68-6-90-26-26-88-28-116 2Z"/>
@@ -22,7 +22,8 @@ main{max-width:430px;margin:auto}.logo{display:block;width:100%;height:auto;over
 <g font-family="Lilita One, sans-serif" text-anchor="middle" paint-order="stroke" stroke="#20140c" stroke-linejoin="round"><text transform="translate(108 58) rotate(-9)" font-size="56" fill="#fff" stroke-width="10">TYCOON</text><text transform="translate(190 252) rotate(4) scale(1.12 1)" font-size="78" fill="#e23b2e" stroke-width="12">DÉCONNE</text></g></svg>
 <h1>Choisis ton jeu</h1>
 <div id="jeux">
-<a class="k" href="magot/dalle/" style="background-image:url(img/dalle.jpg)"><div><span><b>La Grosse Dalle</b><span id="pd">Nourris des affamés</span></span><i class="n" id="nd">Nouveau</i></div></a>
+<a class="k" href="magot/combat/" style="background-image:url(img/combat.jpg)"><div><span><b>Combat Temps</b><span id="pt">Des cartes, des tours, de la baston</span></span><i class="n" id="nt">Nouveau</i></div></a>
+<a class="k" href="magot/dalle/" style="background-image:url(img/dalle.jpg)"><div><span><b>La Grosse Dalle</b><span id="pd">Nourris des affamés</span></span><i id="nd">Jouer</i></div></a>
 <a class="k" href="magot/" style="background-image:url(img/magot.jpg)"><div><span><b>MAGOT</b><span id="pm">Du caillou à la fusée</span></span><i>Jouer</i></div></a>
 <a class="k" href="magot/clairiere/" style="background-image:url(img/clairiere.jpg)"><div><span><b>La Clairière</b><span id="pc">Coupe, vends, recommence</span></span><i>Jouer</i></div></a>
 </div>
@@ -32,8 +33,9 @@ main{max-width:430px;margin:auto}.logo{display:block;width:100%;height:auto;over
 try{sessionStorage.menu=1}catch(e){}
 {const $=i=>document.getElementById(i),lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},hm=s=>{const m=Math.floor(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const d=lire('dalle1'),m=lire('magot1'),c=lire('clairiere1');
-if(d&&d.time){$('pd').textContent=d.end?'Roi de la dalle en '+hm(d.end):'Zone '+(d.z?d.z.length:1)+' sur 5, '+hm(d.time)+' de jeu';$('nd').textContent='Jouer'}
+if(d&&d.time){$('pd').textContent=d.end?'Roi de la dalle en '+hm(d.end):'Zone '+(d.z?d.z.length:1)+' sur 5, '+hm(d.time)+' de jeu'}
 if(m&&m.time)$('pm').textContent='Étape '+((m.st||0)+1)+' sur 12, '+hm(m.time)+' de jeu';
+const b=lire('combat1');if(b&&b.j){$('pt').textContent=b.c.toLocaleString('fr-FR')+' coupes, '+Object.keys(b.q).length+' cartes sur 29';$('nt').textContent='Jouer'}
 if(c)$('pc').textContent='Ta forêt t’attend';
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if(!app&&matchMedia('(pointer:coarse)').matches){$('bi').hidden=false;$('bi').onclick=()=>{const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('ins').innerHTML='<ol>'+(ios?['Ouvre cette page dans Safari.','Touche Partager, le carré avec une flèche.','Choisis « Sur l’écran d’accueil », puis « Ajouter ».']:['Ouvre le menu ⋮ du navigateur.','Choisis « Ajouter à l’écran d’accueil ».']).map(x=>'<li>'+x+'</li>').join('')+'</ol>Tu as déjà une ancienne icône ? Garde-la : tes parties sont dedans, et elle ouvre aussi ce menu.';$('ins').hidden=!$('ins').hidden;if(!$('ins').hidden)$('ins').scrollIntoView({block:'end'})}}
