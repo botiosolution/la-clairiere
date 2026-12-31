@@ -29,12 +29,13 @@ main{max-width:430px;margin:auto}.logo{display:block;width:100%;height:auto;over
 <p class="t">D’autres conneries arrivent</p>
 <button id="bi" hidden>Installer en plein écran</button><div id="ins" hidden></div>
 </main><script>
+try{sessionStorage.menu=1}catch(e){}
 {const $=i=>document.getElementById(i),lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},hm=s=>{const m=Math.floor(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const d=lire('dalle1'),m=lire('magot1'),c=lire('clairiere1');
 if(d&&d.time){$('pd').textContent=d.end?'Roi de la dalle en '+hm(d.end):'Zone '+(d.z?d.z.length:1)+' sur 5, '+hm(d.time)+' de jeu';$('nd').textContent='Jouer'}
 if(m&&m.time)$('pm').textContent='Étape '+((m.st||0)+1)+' sur 12, '+hm(m.time)+' de jeu';
 if(c)$('pc').textContent='Ta forêt t’attend';
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
-if(!app&&matchMedia('(pointer:coarse)').matches){$('bi').hidden=false;$('bi').onclick=()=>{const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('ins').innerHTML='<ol>'+(ios?['Ouvre cette page dans Safari.','Touche Partager, le carré avec une flèche.','Choisis « Sur l’écran d’accueil », puis « Ajouter ».']:['Ouvre le menu ⋮ du navigateur.','Choisis « Ajouter à l’écran d’accueil ».']).map(x=>'<li>'+x+'</li>').join('')+'</ol>Tu as déjà une ancienne icône ? Garde-la : tes parties sont dedans, et elle ouvre aussi cette page ou MAGOT.';$('ins').hidden=!$('ins').hidden;if(!$('ins').hidden)$('ins').scrollIntoView({block:'end'})}}
+if(!app&&matchMedia('(pointer:coarse)').matches){$('bi').hidden=false;$('bi').onclick=()=>{const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);$('ins').innerHTML='<ol>'+(ios?['Ouvre cette page dans Safari.','Touche Partager, le carré avec une flèche.','Choisis « Sur l’écran d’accueil », puis « Ajouter ».']:['Ouvre le menu ⋮ du navigateur.','Choisis « Ajouter à l’écran d’accueil ».']).map(x=>'<li>'+x+'</li>').join('')+'</ol>Tu as déjà une ancienne icône ? Garde-la : tes parties sont dedans, et elle ouvre aussi ce menu.';$('ins').hidden=!$('ins').hidden;if(!$('ins').hidden)$('ins').scrollIntoView({block:'end'})}}
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
