@@ -8,7 +8,7 @@ const TIER=[0,10,27,70,165,370,820,1900,4300];// prix moyen d'un maillon, par ni
 const CASHT=480,CASHG=1200;// secondes de ventes gardées pendant une absence : sans gérant, avec gérant
 const F=[1,3,6,12,30];// prix de vente de chaque zone, par rapport aux frites
 // Coûts réalistes : on part des prix de la zone 1, puis on tient compte de ce que le joueur gagne vraiment par seconde à ce moment-là
-const INC=[.25,.25,.45,1.2,3.1,7.3,16.8,26.4,45],PREV=a=>a?RATE[3+a]*3*F[a-1]*.6:0,DUR=[1,1.45,1.6,1.65,1.75],atTier=(c,a,t)=>c*DUR[a]*(F[a]*INC[t]+PREV(a))/INC[t];// DUR : les zones suivantes demandent plus de temps
+const INC=[.25,.25,.45,1.2,3.1,7.3,16.8,26.4,45],PREV=a=>a?RATE[3+a]*3*F[a-1]*.6:0,DUR=[1,2.05,2.4,2.5,2.65],atTier=(c,a,t)=>c*DUR[a]*(F[a]*INC[t]+PREV(a))/INC[t];// DUR : les zones suivantes demandent plus de temps
 const BL=['Levier à la main','Moteur','Lame affûtée','Double lame','Lame hydraulique','Lame de chantier','Lame laser','Lame à plasma','Lame cosmique'],TL=['Pas de tapis','Tapis','Tapis motorisé','Tapis large','Tapis rapide','Tapis turbo','Tapis en or','Tapis supersonique','Tapis fusée'],SL=['Deux mains','Plateau','Grand plateau','Hotte','Hotte géante','Dos en béton'];
 const ZN=[
  {n:'Frites',big:'Patate',raw:'frites',one:'cornets',the:'les frites',t1:'Tapis cru',t2:'Tapis cuit',m:'Friteuse',ml:['Petite friteuse','Friteuse de snack','Deux friteuses','Grandes friteuses','Trois friteuses','Friteuses industrielles','Friteuses en or','Friteuses volcan','Friteuses du futur'],s:'Sauce',sl:['Sans sauce','Ketchup','Mayo','Sauce samouraï','Cheddar fondu'],fire:'La friteuse brûle ! Va l’éteindre !',ok:'Feu éteint !',put:'Mets les frites dans la friteuse',cook:'Ça cuit…'},
@@ -31,9 +31,9 @@ const UP={
 const PLAT=[['Frites simples','Frites ketchup','Frites mayo','Frites samouraï','Frites cheddar'],['Burger simple','Burger salade','Burger fromage','Burger bacon','Burger truffe'],['Citronnade nature','Citronnade menthe','Citronnade fraise','Citronnade pêche','Citronnade à paillettes'],['Sorbet nature','Sorbet fraise','Sorbet mangue','Sorbet pistache','Sorbet chocolat'],['Pizza fromage','Pizza champignons','Pizza chorizo','Pizza à l’œuf','Pizza feuille d’or']],prixV=(a,l)=>Math.round(PRICE[l]*F[a]*100)/100;
 const UK=Object.keys(UP),LINES=['lame','t1','fri','t2','caisse','foule'];
 const r2=v=>{const p=10**Math.max(1,Math.floor(Math.log10(v))-1);return v<100?Math.round(v):Math.round(v/p)*p};
-/* niveaux débloqués avec le nombre de zones ouvertes : 4 au début, puis un de plus par zone. Comme chaque zone mange les plats de toutes les zones d'avant,
-   il faut revenir monter les anciennes machines. Ces niveaux-là sont payés au prix de la zone qui les débloque. */
-const BURG=[4500,35000,150000,550000,2500000],BACK=.4,capL=()=>3+S.z.length,lockd=(k,z=Z)=>LINES.includes(k)&&z.up[k]<UP[k].max&&z.up[k]+1>capL();
+/* niveaux débloqués avec le nombre de zones ouvertes : 4 au début, puis un de plus par zone. Un client passe par toutes les zones dans l'ordre :
+   il faut donc revenir monter les anciennes machines. Ces niveaux-là sont payés au prix de la zone qui les débloque. */
+const BURG=[4500,45000,200000,750000,3000000],BACK=.4,capL=()=>3+S.z.length,lockd=(k,z=Z)=>LINES.includes(k)&&z.up[k]<UP[k].max&&z.up[k]+1>capL();
 const upCost=(k,a=A,z=Z)=>{const u=UP[k],l=z.up[k]+1;if(l>u.max||lockd(k,z))return null;if(k==='burg')return BURG[a];if(l>4&&LINES.includes(k)&&l-4>a)return r2(atTier(TIER[l]*u.w,l-4,l)*BACK);const t=k==='ger'?3:k==='sauce'?l+1:l;return r2(atTier(u.c?u.c[l]:l===1?u.c1:TIER[l]*u.w,a,t))};
 const rateL=(k,l)=>k==='fri'?[.5,...RATE.slice(1)][l]:k==='foule'?[.6,1.05,1.75,3,4.9,7.8,12,18.5,28][l]:RATE[l],rate=k=>rateL(k,Z.up[k]);
 
