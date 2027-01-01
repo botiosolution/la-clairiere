@@ -8,5 +8,5 @@ def copie(src,dst,base,rempl):
         assert s.count(x)==1,(src,x);s=s.replace(x,y)
     os.makedirs(os.path.dirname(dst),exist_ok=True)
     open(dst,'w').write(s.replace(a,a+'<base href="'+base+'">'))
-copie('index.html','magot/menu/index.html',R,[('href="combat/"','href="magot/combat/"'),('href="dalle/"','href="magot/dalle/"'),('href="clairiere/"','href="magot/clairiere/"')])
-for g in('combat','dalle','clairiere'):copie(g+'/index.html','magot/'+g+'/index.html',R+g+'/',[("location.replace('../')","location.replace('"+R+"magot/menu/')")])
+copie('index.html','magot/menu/index.html',R,[('href="allo/"','href="magot/allo/"'),('href="combat/"','href="magot/combat/"'),('href="dalle/"','href="magot/dalle/"'),('href="clairiere/"','href="magot/clairiere/"')])
+for g in('allo','combat','dalle','clairiere'):copie(g+'/index.html','magot/'+g+'/index.html',R+g+'/',[("location.replace('../')","location.replace('"+R+"magot/menu/')")])

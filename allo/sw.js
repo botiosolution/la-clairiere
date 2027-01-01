@@ -1,0 +1,5 @@
+// Réseau d'abord, en revérifiant toujours le site (mises à jour reçues dès l'ouverture), copie locale si hors ligne.
+const C='allo',F=['./','index.html','a-style.css','a-mots.js','a-core.js','a-son.js','a-jeu.js','sons.json','sons.bin','manifest.json','icon-180.png','img/papa.jpg','img/maman.jpg','img/moto.jpg','img/tatie.jpg','img/petanque.jpg','img/menage.jpg','img/soudure.jpg','img/gamer.jpg','img/videur.jpg','img/jo.jpg','img/shawn.jpg','img/baggi.jpg','img/mia.jpg','img/raul.jpg','img/vinaigre.jpg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||/\.mp4/.test(e.request.url))return;const own=new URL(e.request.url).origin===location.origin;e.respondWith(fetch(e.request,own?{cache:'no-cache'}:{}).then(r=>{if(r.ok&&(own||/fonts\./.test(e.request.url))){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||Response.error())))});
