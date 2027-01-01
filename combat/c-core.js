@@ -28,7 +28,7 @@ const CARTES={
  baggi:{n:'Baggi',r:2,c:4,role:'Tank et dégâts',dog:1,d:'Malinois croisé berger. Il attrape un ennemi et ne le lâche plus.',say:'WOUF !',hp:1000,dmg:100,cd:1,rng:.9,sp:1.7,rad:.6},
  mia:{n:'Mia',r:2,c:3,role:'Soutien',dog:1,d:'Malinoise toute fine et très rapide. Elle mord aux mollets : l’ennemi marche et tape moins vite.',say:'Wif wif wif !',hp:470,dmg:66,cd:.7,rng:.9,sp:3,rad:.45},
  raul:{n:'Raul',r:2,c:3,role:'Dégâts',dog:1,d:'Petit beagle. Il flaire l’ennemi le plus faible, et tape plus fort à chaque coup.',say:'AOUUUUUUH',hp:480,dmg:72,cd:.8,rng:.8,sp:2.1,rad:.4},
- papa:{n:'Papa Bricoleur',r:3,c:5,role:'Tank',d:'Le plus fort. Marteau dans une main, pied de biche dans l’autre. Il répare aussi tes tours en arrivant.',say:'Je vais t’arranger ça !',hp:1950,dmg:190,cd:1.3,rng:1.1,sp:1.1,rad:.8},
+ papa:{n:'Papa Bricoleur',r:3,c:5,role:'Tank',d:'Costaud. Marteau dans une main, pied de biche dans l’autre. Il répare aussi un peu tes tours en arrivant.',say:'Je vais t’arranger ça !',hp:1700,dmg:155,cd:1.3,rng:1.1,sp:1.1,rad:.8},
  moto:{n:'Tonton Moto-Cross',r:3,c:5,role:'Dégâts',d:'Une main sur le guidon, une bière dans l’autre. Il zigzague, prend de l’élan et percute tout le monde.',say:'TENEZ MA BIÈRE !',hp:1000,dmg:170,cd:1.2,rng:1,sp:2.5,rad:.7},
  tatie:{n:'Tatie Grincheuse',r:3,c:5,role:'Coup tordu',d:'En pyjama vert, elle vole l’énergie des autres. Elle n’aime personne.',say:'Je déteste ça !',hp:900,dmg:115,cd:1.1,rng:1.1,sp:1.35,rad:.55},
  maman:{n:'Maman Gâteau',r:3,c:5,role:'Soutien',d:'Elle lance des gâteaux qui éclatent, et ses alliés tapent plus fort et courent plus vite.',say:'Qui veut une part ?',vair:1,hp:700,dmg:90,ar:1.4,cd:1.4,rng:5,sp:1.1,rad:.6},
@@ -75,7 +75,7 @@ const tourDe=(G,s,i)=>G.u.find(u=>u.tw&&u.s===s&&(i===2?u.k==='chateau':u.k==='t
 /* où peut-on poser ? dans son camp, et plus loin du côté où une tour adverse est tombée */
 const posable=(G,s,k,x,y)=>{if(CARTES[k].k==='s')return true;const Y=s?FH-y:y;if(x<.6||x>FW-.6||Y<.6)return false;if(Y<=13.4)return!G.u.some(u=>u.tw&&u.s===s&&dst(u,{x,y})<u.rad+.3);return Y>=16.6&&Y<=21.5&&!tourDe(G,1-s,x<9?0:1)};
 const pose=(G,s,k,x,y,niv)=>{const c=CARTES[k],v=NIV(niv),nb=c.nb||1;for(let i=0;i<nb;i++){const a=nb>1?[((i%4)-1.5)*.75,((i/4|0)-1)*.75]:[0,0];const cf=G.chef&&G.chef[s]===k?1.1:1;G.u.push({id:G.id++,s,k,cf:cf>1?1:0,n:niv,x:cl(x+a[0],.5,FW-.5),y:y+a[1],hp:c.hp*v*cf,mx:c.hp*v*cf,dmg:(c.dmg||0)*v,cd:c.cd||1,at:0,rng:c.rng||0,rad:c.rad,sp:c.sp||0,air:c.air||0,vair:c.vair||0,age:0,wait:k==='boule'?2:1,stun:0,lent:0,buf:0,p:0,ch:1,pv:c.life||0,inv:k==='infiltre'?1:0,dx:0,dy:s?-1:1})}
- fx(G,'pose',{k,s,x,y});if(k==='papa')for(const t of G.u)if(t.tw&&t.s===s)t.hp=Math.min(t.mx,t.hp+t.mx*.1)};
+ fx(G,'pose',{k,s,x,y});if(k==='papa')for(const t of G.u)if(t.tw&&t.s===s)t.hp=Math.min(t.mx,t.hp+t.mx*.04)};
 const jouer=(G,s,k,x,y)=>{const i=G.m[s].indexOf(k),c=CARTES[k];if(G.fin||i<0||G.e[s]<c.c||G.gel[s]>0||!posable(G,s,k,x,y))return false;G.e[s]-=c.c;G.q[s].push(k);G.m[s][i]=G.q[s].shift();const st=G.stat[k]||(G.stat[k]=[0,0]);st[s]++;
  if(k==='lag'){G.gel[1-s]=2.6+.08*((G.n[s][k]||1)-1);G.rage[s]=7;fx(G,'lag',{s});return true}pose(G,s,k,x,y,G.n[s][k]||1);return true};
 const DEB={};
@@ -101,7 +101,7 @@ const frappe=(G,u,v)=>{const c=CARTES[u.k],D=G.duo[u.s];let d=u.dmg*u.mul;
  u.hit=(u.hit||0)+1;
  if(u.k==='raul'){d*=Math.min(2.2,1+.12*(u.p++))}
  if(u.k==='soudure'){u.p=Math.min(14,u.p+1);d*=1+u.p*.22;fx(G,'etin',{x:v.x,y:v.y})}
- if(u.k==='papa'&&batim(v))d*=1.35;
+ if(u.k==='papa'&&batim(v))d*=1.15;
  if(u.k==='moto'){if(u.elan>2.2){d*=1.8;pousse(G,v,u.x,u.y,2);fx(G,'dit',{id:u.id,m:'BAM !'})}u.elan=0}
  if(u.k==='infiltre'){if(u.inv&&D.c4&&u.hit<3)d*=1.5;else if(u.inv){u.inv=0;d*=1.6;fx(G,'dit',{id:u.id,m:c.say})}}
  if(u.k==='videur'&&u.hit%3===0){pousse(G,v,u.x,u.y,2.6);fx(G,'dit',{id:u.id,m:'DEHORS !'})}
