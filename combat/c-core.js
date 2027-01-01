@@ -4,26 +4,26 @@
 const DT=.05,FW=18,FH=30,RIV=15,PONT=[4,14],DUREE=180,PROLO=60,EMAX=10;
 /* k : u troupe, b objet posé, s sort. t : ne vise que les tours et objets. air : vole. vair : peut toucher ce qui vole. Points et dégâts au niveau 1, +5 % par niveau */
 const CARTES={
- canards:{n:'Armée de canards',r:0,c:3,role:'Coup tordu',d:'Douze canards. Tout seuls ils sont nuls, ensemble ils font peur.',say:'COIN COIN COIN',nb:12,hp:52,dmg:23,cd:1,rng:.7,sp:1.7,rad:.3},
+ canards:{n:'Armée de canards',r:0,c:3,role:'Coup tordu',d:'Douze canards. Tout seuls ils sont nuls, ensemble ils font peur.',say:'COIN COIN COIN',nb:12,hp:52,dmg:25,cd:1,rng:.7,sp:1.7,rad:.3},
  claquettes:{n:'Le mec en claquettes',r:0,c:2,role:'Dégâts',d:'Très rapide, puis il perd une claquette et finit à cloche-pied.',say:'J’arrive, j’arrive !',hp:340,dmg:80,cd:.9,rng:.9,sp:3,rad:.5},
  bbq:{n:'Barbecue',r:0,c:4,role:'Défense',d:'L’odeur attire les ennemis autour de lui, et la braise les brûle.',say:'C’est prêt !',k:'b',hp:850,life:24,dmg:30,rad:.8},
  voisin:{n:'Le voisin à la perceuse',r:0,c:5,role:'Tank',d:'Lent et costaud. Il ignore tout le monde et perce les tours.',say:'Il est 7 h, et alors ?',t:1,hp:1850,dmg:115,cd:.7,rng:.9,sp:.95,rad:.7},
  menage:{n:'Mamie Ménage',r:0,c:3,role:'Soutien',d:'Elle soigne les alliés autour d’elle et chasse les autres à coups de balai.',say:'Essuyez vos pieds !',hp:520,dmg:62,cd:1,rng:1.3,sp:1.25,rad:.5},
- pigeon:{n:'Pigeon kamikaze',r:0,c:3,role:'Dégâts',d:'Il vole, il vise, il s’écrase. Ça fait des dégâts tout autour.',say:'Rrrou rrrou…',air:1,vair:1,hp:230,dmg:330,ar:1.9,cd:.1,rng:.5,sp:2.5,rad:.4},
+ pigeon:{n:'Pigeon kamikaze',r:0,c:3,role:'Dégâts',d:'Il vole, il vise, il s’écrase. Ça fait des dégâts tout autour.',say:'Rrrou rrrou…',air:1,vair:1,hp:230,dmg:390,ar:1.9,cd:.1,rng:.5,sp:2.5,rad:.4},
  nain:{n:'Nain de jardin',r:0,c:3,role:'Défense',d:'Il ne bouge pas, mais il lance des cailloux sur tout, même ce qui vole.',say:'Pas sur la pelouse !',k:'b',vair:1,hp:620,life:28,dmg:48,cd:.8,rng:5.8,rad:.5},
  mouette:{n:'Mouette voleuse',r:0,c:3,role:'Coup tordu',d:'Elle vole, et pique un peu d’énergie à chaque coup de bec.',say:'MES FRITES !',air:1,vair:1,hp:310,dmg:66,cd:1,rng:.8,sp:2,rad:.4},
- piscine:{n:'Piscine gonflable',r:0,c:3,role:'Défense',d:'Les ennemis qui marchent dedans glissent et n’avancent presque plus.',say:'PLOUF !',k:'b',hp:760,life:16,dmg:36,rad:.9},
+ piscine:{n:'Piscine gonflable',r:0,c:3,role:'Défense',d:'Les ennemis qui marchent dedans glissent et n’avancent presque plus.',say:'PLOUF !',k:'b',hp:760,life:19,dmg:46,rad:.9},
  videur:{n:'Videur de boîte',r:0,c:4,role:'Tank',d:'Costaud. Un coup sur trois envoie l’ennemi voler en arrière.',say:'Pas de baskets.',hp:1250,dmg:105,cd:1.2,rng:1,sp:1.15,rad:.7},
  six:{n:'Le gars 6-7',r:1,c:3,role:'Défense',d:'Toutes les 5 secondes, les ennemis proches s’arrêtent pour le regarder.',say:'SIX-SEVEN !',hp:780,dmg:70,cd:1,rng:1,sp:1.3,rad:.5},
- petanque:{n:'Papi pétanque',r:1,c:4,role:'Soutien',d:'Il tire de très loin, et sa boule touche tout un groupe.',say:'Tu tires ou tu pointes ?',vair:1,hp:390,dmg:104,ar:1.3,cd:1.6,rng:6,sp:1.1,rad:.5},
- soudure:{n:'Papi Soudure',r:1,c:4,role:'Dégâts',d:'Il va droit à la tour avec son poste. Plus il soude, plus ça chauffe. Si on le dérange, il recommence.',say:'Regarde pas la lumière !',t:1,hp:1100,dmg:37,cd:.5,rng:1,sp:1.1,rad:.6},
+ petanque:{n:'Papi pétanque',r:1,c:4,role:'Soutien',d:'Il tire de très loin, et sa boule touche tout un groupe.',say:'Tu tires ou tu pointes ?',vair:1,hp:390,dmg:90,ar:1.3,cd:1.6,rng:6,sp:1.1,rad:.5},
+ soudure:{n:'Papi Soudure',r:1,c:4,role:'Dégâts',d:'Il va droit à la tour avec son poste. Plus il soude, plus ça chauffe. Si on le dérange, il recommence.',say:'Regarde pas la lumière !',t:1,hp:1250,dmg:39,cd:.5,rng:1,sp:1.1,rad:.6},
  c15:{n:'C15 piégé',r:1,c:4,role:'Dégâts',d:'Il fonce dans la première tour et explose. Une chance sur dix de caler en route.',say:'VROUM… TEUF TEUF',t:1,hp:900,dmg:480,ar:2.2,cd:.1,rng:.6,sp:2.4,rad:.8},
  chevre:{n:'Chèvre hurlante',r:1,c:4,role:'Soutien',d:'Son cri repousse tout le monde, et fait changer Coup de Boule de camp.',say:'BÊÊÊÊÊÊÊÊ',hp:860,dmg:92,cd:1.1,rng:.9,sp:1.5,rad:.5},
  laver:{n:'Machine à laver',r:1,c:5,role:'Tank',d:'En plein essorage. Elle encaisse et tape tout ce qui est autour.',say:'1400 TOURS !',hp:1400,dmg:70,cd:1,rng:.9,ar:1.9,sp:.95,rad:.7},
  infiltre:{n:'L’Infiltré',r:1,c:4,role:'Coup tordu',d:'Avec sa fausse moustache, personne ne le remarque avant la tour.',say:'C’était moi !',t:1,hp:560,dmg:125,cd:1.2,rng:.9,sp:1.5,rad:.5},
  lag:{n:'Lag',r:1,c:3,role:'Coup tordu',d:'Tout le camp adverse se fige pendant 3 secondes. Connexion perdue…',say:'CONNEXION PERDUE…',k:'s'},
  gamer:{n:'Le Gamer',r:2,c:4,role:'Dégâts',d:'Tout petit, tout faible, avec son PC. Mais il clique vite et de loin, et s’il perd, il rage et tout explose.',say:'GG EZ',vair:1,hp:200,dmg:69,cd:.8,rng:6,sp:1.2,rad:.4},
- boule:{n:'Coup de Boule',r:2,c:4,role:'Dégâts',d:'Il tourne sur lui-même, puis fonce sur une tour. 7 fois sur 10, c’est la bonne…',say:'AAAAAAAAH !',t:1,hp:1200,dmg:285,cd:1.5,rng:.9,sp:1.8,rad:.6},
+ boule:{n:'Coup de Boule',r:2,c:4,role:'Dégâts',d:'Il tourne sur lui-même, puis fonce sur une tour. 7 fois sur 10, c’est la bonne…',say:'AAAAAAAAH !',t:1,hp:1400,dmg:350,cd:1.5,rng:.9,sp:1.8,rad:.6},
  shawn:{n:'Shawn',r:2,c:5,role:'Tank',dog:1,d:'Berger allemand noir, énorme et calme. Il grogne en arrivant, et les ennemis s’en prennent à lui.',say:'GRRRRRR',hp:1950,dmg:105,cd:1.1,rng:1,sp:1.25,rad:.8},
  baggi:{n:'Baggi',r:2,c:4,role:'Tank et dégâts',dog:1,d:'Malinois croisé berger. Il attrape un ennemi et ne le lâche plus.',say:'WOUF !',hp:1000,dmg:100,cd:1,rng:.9,sp:1.7,rad:.6},
  mia:{n:'Mia',r:2,c:3,role:'Soutien',dog:1,d:'Malinoise toute fine et très rapide. Elle mord aux mollets : l’ennemi marche et tape moins vite.',say:'Wif wif wif !',hp:470,dmg:66,cd:.7,rng:.9,sp:3,rad:.45},
@@ -31,7 +31,7 @@ const CARTES={
  papa:{n:'Papa Bricoleur',r:3,c:5,role:'Tank',d:'Le plus fort. Marteau dans une main, pied de biche dans l’autre. Il répare aussi tes tours en arrivant.',say:'Je vais t’arranger ça !',hp:1950,dmg:190,cd:1.3,rng:1.1,sp:1.1,rad:.8},
  moto:{n:'Tonton Moto-Cross',r:3,c:5,role:'Dégâts',d:'Une main sur le guidon, une bière dans l’autre. Il zigzague, prend de l’élan et percute tout le monde.',say:'TENEZ MA BIÈRE !',hp:1000,dmg:170,cd:1.2,rng:1,sp:2.5,rad:.7},
  tatie:{n:'Tatie Grincheuse',r:3,c:5,role:'Coup tordu',d:'En pyjama vert, elle vole l’énergie des autres. Elle n’aime personne.',say:'Je déteste ça !',hp:900,dmg:115,cd:1.1,rng:1.1,sp:1.35,rad:.55},
- maman:{n:'Maman Gâteau',r:3,c:5,role:'Soutien',d:'Elle lance des gâteaux qui éclatent, et ses alliés tapent plus fort et courent plus vite.',say:'Qui veut une part ?',vair:1,hp:760,dmg:100,ar:1.4,cd:1.4,rng:5,sp:1.1,rad:.6},
+ maman:{n:'Maman Gâteau',r:3,c:5,role:'Soutien',d:'Elle lance des gâteaux qui éclatent, et ses alliés tapent plus fort et courent plus vite.',say:'Qui veut une part ?',vair:1,hp:700,dmg:90,ar:1.4,cd:1.4,rng:5,sp:1.1,rad:.6},
  jo:{n:'Baby Jo',r:4,c:6,role:'Imprévisible',d:'Une toute petite avec des feutres énormes. Elle court partout, et ses gribouillis font très mal.',say:'HIHIHIHIHI !',hp:1150,dmg:95,cd:.8,rng:.9,sp:2.1,rad:.45}};
 const IDS=Object.keys(CARTES);for(const i of IDS){const c=CARTES[i];c.id=i;c.k=c.k||'u'}
 const CHIENS=['shawn','baggi','mia','raul'];
@@ -74,7 +74,7 @@ const defC=u=>CARTES[u.k]||u,vivant=u=>u.hp>0;
 const tourDe=(G,s,i)=>G.u.find(u=>u.tw&&u.s===s&&(i===2?u.k==='chateau':u.k==='tour'&&(u.x<9)===(i===0)));
 /* où peut-on poser ? dans son camp, et plus loin du côté où une tour adverse est tombée */
 const posable=(G,s,k,x,y)=>{if(CARTES[k].k==='s')return true;const Y=s?FH-y:y;if(x<.6||x>FW-.6||Y<.6)return false;if(Y<=13.4)return!G.u.some(u=>u.tw&&u.s===s&&dst(u,{x,y})<u.rad+.3);return Y>=16.6&&Y<=21.5&&!tourDe(G,1-s,x<9?0:1)};
-const pose=(G,s,k,x,y,niv)=>{const c=CARTES[k],v=NIV(niv),nb=c.nb||1;for(let i=0;i<nb;i++){const a=nb>1?[((i%4)-1.5)*.75,((i/4|0)-1)*.75]:[0,0];G.u.push({id:G.id++,s,k,n:niv,x:cl(x+a[0],.5,FW-.5),y:y+a[1],hp:c.hp*v,mx:c.hp*v,dmg:(c.dmg||0)*v,cd:c.cd||1,at:0,rng:c.rng||0,rad:c.rad,sp:c.sp||0,air:c.air||0,vair:c.vair||0,age:0,wait:k==='boule'?2:1,stun:0,lent:0,buf:0,p:0,ch:1,pv:c.life||0,inv:k==='infiltre'?1:0,dx:0,dy:s?-1:1})}
+const pose=(G,s,k,x,y,niv)=>{const c=CARTES[k],v=NIV(niv),nb=c.nb||1;for(let i=0;i<nb;i++){const a=nb>1?[((i%4)-1.5)*.75,((i/4|0)-1)*.75]:[0,0];const cf=G.chef&&G.chef[s]===k?1.1:1;G.u.push({id:G.id++,s,k,cf:cf>1?1:0,n:niv,x:cl(x+a[0],.5,FW-.5),y:y+a[1],hp:c.hp*v*cf,mx:c.hp*v*cf,dmg:(c.dmg||0)*v,cd:c.cd||1,at:0,rng:c.rng||0,rad:c.rad,sp:c.sp||0,air:c.air||0,vair:c.vair||0,age:0,wait:k==='boule'?2:1,stun:0,lent:0,buf:0,p:0,ch:1,pv:c.life||0,inv:k==='infiltre'?1:0,dx:0,dy:s?-1:1})}
  fx(G,'pose',{k,s,x,y});if(k==='papa')for(const t of G.u)if(t.tw&&t.s===s)t.hp=Math.min(t.mx,t.hp+t.mx*.1)};
 const jouer=(G,s,k,x,y)=>{const i=G.m[s].indexOf(k),c=CARTES[k];if(G.fin||i<0||G.e[s]<c.c||G.gel[s]>0||!posable(G,s,k,x,y))return false;G.e[s]-=c.c;G.q[s].push(k);G.m[s][i]=G.q[s].shift();const st=G.stat[k]||(G.stat[k]=[0,0]);st[s]++;
  if(k==='lag'){G.gel[1-s]=2.6+.08*((G.n[s][k]||1)-1);G.rage[s]=7;fx(G,'lag',{s});return true}pose(G,s,k,x,y,G.n[s][k]||1);return true};
