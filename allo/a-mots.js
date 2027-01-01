@@ -1,10 +1,10 @@
 'use strict';
-/* Tous les textes dits par le téléphone. {A} et {B} : personnages. Les clés en r_ sont la voix de Raul, le reste celle de Monsieur Vinaigre.
+/* Tous les textes dits par le téléphone. {A} et {B} : personnages. Les clés en r_ sont la voix de Raul, le reste celle de Monsieur Dominique Témort.
    Après un changement ici : outils/liste.js, puis faire2.py et emballe.py refabriquent sons.bin et sons.json. */
 const NOMS={papa:'Papa',maman:'Maman',moto:'Tonton',tatie:'Tatie',petanque:'Papi Pétanque',menage:'Mamie Ménage',soudure:'Papi Soudure',gamer:'Le Gamer',videur:'Le Videur',jo:'Baby Jo'};
 const MOTS={
 essai:['Tu m’entends ? Parfait. Et les autres ? Non ? Alors on va bien s’amuser.'],
-intro:['Bonsoir. Ici Monsieur Vinaigre. Shawn, Baggi, Mia et Raul sont chez moi. Écoutez-les…','Ne raccrochez pas. Ici Monsieur Vinaigre. Vous cherchez vos chiens ? Ils sont dans ma cave. Écoutez…','Enfin, vous décrochez ! Ici Monsieur Vinaigre. Il y a quatre chiens dans ma cave. Je crois qu’ils sont à vous. Écoutez…'],
+intro:['Bonsoir. Ici Monsieur Dominique Témort. Shawn, Baggi, Mia et Raul sont chez moi. Écoutez-les…','Ne raccrochez pas. Ici Monsieur Dominique Témort. Vous cherchez vos chiens ? Ils sont dans ma cave. Écoutez…','Enfin, vous décrochez ! Ici Monsieur Dominique Témort. Il y a quatre chiens dans ma cave. Je crois qu’ils sont à vous. Écoutez…'],
 table:['Ce soir, à ma table, je vois…','Et voici mes invités…'],
 table2:['Quelle belle brochette. Mais regardez-vous bien.'],
 regle4:['Un cadenas de la cage est déjà cassé. Quelle misère. Trouvez les trois autres clés avant quarante-cinq minutes, ou je garde les quatre chiens.'],

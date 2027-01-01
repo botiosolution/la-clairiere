@@ -6,14 +6,14 @@ for f in glob.glob('voix/clips/*.json'):
     d=json.load(open(f))
     k=d['c']
     if k.startswith('v|f') and k[3:].isdigit():
-        r=subprocess.run(['ffmpeg','-loglevel','error','-i',f[:-5]+'.mp3','-af','atempo=0.82','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout;V[int(k[3:])]=np.frombuffer(r,'f4').astype('f8')
+        r=subprocess.run(['ffmpeg','-loglevel','error','-i',f[:-5]+'.mp3','-af','anull','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout;V[int(k[3:])]=np.frombuffer(r,'f4').astype('f8')
 assert len(V)==11,len(V)
 D=lambda i:len(V[i])/SR
 t=1.7;at={1:t};t+=D(1)+.55;at[2]=t;t+=D(2)+.45;c0=t;t+=2.3;cp=[]
 for i in(3,4,5,6):cp.append(t);at[i]=t+.12;t+=max(1.25,D(i)+.55)
 c1=t;at[7]=t+.25;t+=D(7)+.8;o0=t;at[8]=t+1.45;t=at[8]+D(8)+.5;o1=t;at[9]=t+.35;t=at[9]+D(9)+.45;at[10]=t;t+=D(10);t=max(t+.5,o1+5.3);o2=t;at[11]=t+.3;t+=max(2.3,D(11)+.7);tt=t+.35;fin=tt+2.9
 pl=[["ext",0,c0,0,0,1,.15],["cave",c0,cp[0],-1,0,.25,0]]+[["cave",cp[i],(cp+[c1])[i+1],i] for i in range(4)]+[["cave",c1,o0-.25,-2,0,0,.35],["omb",o0,o1,0,0,.5,0],["omb",o1,o2,1],["omb",o2,tt-.35,2,0,0,0]]
-TX={1:'Bonsoir. Ici Monsieur Vinaigre.',2:'Vous avez perdu quelque chose ?',7:'Tous les quatre, dans la même cage.',8:'Vous les voulez ? Alors venez les chercher.',9:'Mais attention. Je ne travaille jamais seul.',10:'Mes complices sont déjà parmi vous.'}
+TX={1:'Bonsoir. Ici Monsieur Dominique Témort.',2:'Vous avez perdu quelque chose ?',7:'Tous les quatre, dans la même cage.',8:'Vous les voulez ? Alors venez les chercher.',9:'Mais attention. Je ne travaille jamais seul.',10:'Mes complices sont déjà parmi vous.'}
 json.dump({'duree':fin,'titre':tt,'plans':pl,'st':[[at[i],at[i]+D(i)+.3,TX[i]] for i in TX]},open('plan.json','w'));print(round(fin,1),[p[0]+' %.1f'%p[1] for p in pl])
 N=int(fin*SR);m=np.zeros(N)
 def pose(x,t,g=1.):
@@ -56,6 +56,6 @@ fo=m;env=np.zeros(N);vo=np.zeros(N)
 for i,x in V.items():
     k=int(at[i]*SR);x=x[:N-k];vo[k:k+len(x)]+=x
 env=np.clip(lp(abs(vo),5,1)*14,0,1);ir=rng.standard_normal(int(1.1*SR))*np.exp(-np.arange(int(1.1*SR))/SR*6);ir/=np.sqrt((ir**2).sum());vr=fftconvolve(vo,ir)[:N]
-y=fo*(1-.5*env)+vo*2.3+vr*.45;y=np.tanh(y*1.05)*.93
+y=fo*(1-.5*env)+vo*2.5+vr*.08;y=np.tanh(y*1.05)*.93
 import sys;sys.path.insert(0,'voix');import syn
 syn.save('bande.wav',y,SR);print('crête',abs(y).max(),'rms',np.sqrt((y**2).mean()))
