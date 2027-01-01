@@ -146,8 +146,8 @@ const pas=G=>{if(G.fx.length>600)G.fx.length=0;if(G.fin)return;G.t+=DT;const vit
  const l=G.u;for(let i=0;i<l.length;i++){const a=l[i];if(a.hp<=0||a.k==='piscine')continue;for(let j=i+1;j<l.length;j++){const b=l[j];if(b.hp<=0||b.k==='piscine'||(a.air||0)!==(b.air||0))continue;const fa=batim(a),fb=batim(b);if(fa&&fb)continue;const dx=b.x-a.x,dy=b.y-a.y,r=(a.rad+b.rad)*.82,q=dx*dx+dy*dy;if(q>=r*r)continue;const d=Math.sqrt(q)||.01,k=(r-d)*.5,nx=q?dx/d:1,ny=q?dy/d:0,pa=fa?0:fb?1:b.rad/(a.rad+b.rad),pb=fb?0:fa?1:a.rad/(a.rad+b.rad);a.x-=nx*k*pa;a.y-=ny*k*pa;b.x+=nx*k*pb;b.y+=ny*k*pb;for(const u of[a,b])if(!batim(u)){u.x=cl(u.x,.4,FW-.4);if(!u.air&&Math.abs(u.y-RIV)<1.2){const p=Math.abs(u.x-4)<Math.abs(u.x-14)?4:14;if(Math.abs(u.x-p)<2)u.x=cl(u.x,p-1.1,p+1.1);else u.y=u.y<RIV?13.8:16.2}}}}
  G.u=G.u.filter(u=>u.hp>0);
  if(G.t>=DUREE&&!G.fin){if(G.tours[0]!==G.tours[1])finir(G,G.tours[0]>G.tours[1]?0:1);else if(G.t>=DUREE+PROLO){const p=s=>Math.min(...G.u.filter(u=>u.tw&&u.s===s).map(u=>u.hp/u.mx)),a=p(0),b=p(1);finir(G,Math.abs(a-b)<.005?2:a>b?0:1)}}};
-/* ---------- Robot ---------- f : force de 0 à 1 */
-const robot=(G,s,B,f)=>{B.t=(B.t??2)-DT;if(B.t>0||G.fin)return;B.t=1.9-1.3*f+Math.random()*(1.4-f);const Y=y=>s?FH-y:y,e=G.e[s],main=G.m[s].filter(k=>CARTES[k].c<=e);if(!main.length)return;
+/* ---------- Robot débutant ---------- f : force de 0 à 1 */
+const robotV=(G,s,B,f)=>{B.t=(B.t??2)-DT;if(B.t>0||G.fin)return;B.t=1.9-1.3*f+Math.random()*(1.4-f);const Y=y=>s?FH-y:y,e=G.e[s],main=G.m[s].filter(k=>CARTES[k].c<=e);if(!main.length)return;
  const men=G.u.filter(u=>u.s!==s&&!u.tw&&(s?FH-u.y:u.y)<15.5&&!(u.inv&&!u.vu)).sort((a,b)=>(s?b.y-a.y:a.y-b.y)),pick=l=>l[Math.floor(Math.random()*l.length)];
  const J=(k,x,y)=>jouer(G,s,k,cl(x,1,FW-1),Y(cl(y,1,13)));
  if(men.length){const v=men[0],vol=v.air,foule=men.length>4,note=k=>{const c=CARTES[k];let n=Math.random()*2*(1.3-f);if(k==='lag')return n+(men.length>1&&e>7?1:-3);if(c.t)n-=4;if(vol&&!c.vair)n-=5;if(foule&&(c.ar||k==='bbq'||k==='piscine'||k==='jo'))n+=3;if(c.k==='b')n+=vol?k==='nain'?2:-3:1.8;if(!foule&&(c.dmg/c.cd>70))n+=1;if(v.hp>1200&&(k==='bbq'||k==='baggi'||k==='six'||k==='raul'||k==='gamer'))n+=1.5;n-=c.c*.15;return n};
@@ -156,4 +156,22 @@ const robot=(G,s,B,f)=>{B.t=(B.t??2)-DT;if(B.t>0||G.fin)return;B.t=1.9-1.3*f+Mat
  const l=main.filter(k=>CARTES[k].k==='u'||k==='lag'&&amis.length>1);if(!l.length)return void(e>9.5&&J(pick(main),9,8));
  const voie=amis.length?amis[0].x<9?4:14:faible?14:4,duo=l.filter(k=>DUOS.some(d=>d.a.includes(k)&&d.a.some(q=>q!==k&&amis.some(u=>u.k===q)))),tank=l.filter(k=>CARTES[k].hp>1200),loin=l.filter(k=>CARTES[k].rng>3||k==='menage');
  let k=Math.random()<f&&duo.length?pick(duo):!amis.length&&tank.length&&Math.random()<.4+f*.4?pick(tank):amis.length&&loin.length&&Math.random()<f?pick(loin):pick(l);if(k==='lag')return void jouer(G,s,'lag',9,15);J(k,voie+(Math.random()-.5)*2,CARTES[k].rng>3||k==='menage'?9.5:CARTES[k].hp>1200&&!amis.length?8:12.5)};
-if(typeof module!=='undefined')module.exports={CARTES,IDS,DUOS,CHIENS,nouveau,pas,jouer,robot,DEB,DT};
+/* ---------- Robot qui réfléchit ----------
+   Il imagine plusieurs coups (carte et endroit), fait tourner chaque fois le vrai moteur quelques secondes en avance sur une copie, et garde le meilleur.
+   Un coup imaginé par pas de calcul, pour ne pas ralentir le téléphone. st : son caractère. Jamais utilisé en duel : il a le droit au hasard. */
+const noteG=(G,s,st)=>{let n=0;for(const u of G.u){if(u.hp<=0)continue;const m=u.s===s,q=u.hp/u.mx;if(u.tw){const v=(u.k==='chateau'?14:9)*q+(u.k==='chateau'?18:4);n+=m?v*st.de:-v*st.at}else{const c=CARTES[u.k],v=c.c/(c.nb||1)*(.25+.75*q)*(c.life?cl(u.pv/c.life,0,1):1);n+=m?v:-v}}return n+Math.min(G.e[s],9.3)*.97-G.e[1-s]*.6};
+const coups=(G,s,f)=>{const Y=y=>s?FH-y:y,e=G.e[s],L=[],men=G.u.filter(u=>u.s!==s&&!u.tw&&u.hp>0&&!(u.inv&&!u.vu)&&Y(u.y)<17).sort((a,b)=>Y(a.y)-Y(b.y)),amis=G.u.filter(u=>u.s===s&&!u.tw&&u.hp>0&&defC(u).k!=='b'),av=amis.sort((a,b)=>Y(b.y)-Y(a.y))[0],ouv=[0,1].map(i=>!tourDe(G,1-s,i));
+ for(const k of G.m[s]){const c=CARTES[k];if(c.c>e)continue;const a=(x,y,t)=>{x=cl(x,1,FW-1);y=cl(y,1,y>14?21:13.2);if(y<=13.2||ouv[x<9?0:1])L.push({k,x,y:Y(y),t})};if(c.k==='s'){if(G.u.some(u=>u.s!==s&&!u.tw))L.push({k,x:9,y:15,t:'s'});continue}
+  const v=men[0];if(c.k==='b'){if(v){a(v.x<9?6.3:11.7,cl(Y(v.y)-3,5,9.5),'d');a(9,6.5,'d')}else if(e>8.5)a(9,7,'r');continue}
+  if(v&&!c.t){a(v.x+(Math.random()-.5),Y(v.y)-(c.rng>3?5:1.7),'d');a(v.x<9?v.x+2.5:v.x-2.5,Y(v.y)-(c.rng>3?4:2.2),'d')}
+  for(const x of PONT){a(x+(Math.random()-.5)*1.6,12.8,'a');if(e>6)a(x+(Math.random()-.5)*2,c.hp>1200?5:3,'r')}if(av)a(av.x+(Math.random()-.5),Math.min(13,Y(av.y)-(c.rng>3?3.2:1.4)),'s');for(const i of[0,1])if(ouv[i])a(i?13:5,19,'a')}return{L,men}};
+const imagine=(txt,s,k,st,n)=>{const G=JSON.parse(txt);G.r=1+Math.floor(Math.random()*2e9);G.fx=[];if(k&&!jouer(G,s,k.k,k.x,k.y))return-1e9;for(let i=0;i<n&&!G.fin;i++)pas(G);return G.fin&&G.gagne<2?(G.gagne===s?200:-200):noteG(G,s,st)};
+const ST0={at:1,de:1};
+const robot=(G,s,B,f,sty)=>{const st=sty||ST0;if(f<.3)return robotV(G,s,B,f);/* au-delà, le cerveau neuf, de plus en plus attentif */f=(f-.22)/.78;if(G.fin)return;
+ if(B.l){if(G.gel[s]>0)return;const o=B.l[B.i++];const t0=performance.now(),v=imagine(B.txt,s,o.k?o:null,B.st,B.h);B.ms=(B.ms||3)*.9+(performance.now()-t0)*.1;const n=v+(Math.random()-.5)*(1-f)*7+(o.b||0);if(n>B.bn){B.bn=n;B.bo=o}if(B.i<B.l.length)return;B.l=null;B.t=.3+(1-f)*1.7+Math.random()*(.9-.5*f);if(B.bo&&B.bo.k){const o=B.bo;if(jouer(G,s,o.k,o.x,o.y)){B.voie=o.x<9?0:1;B.t+=.25}}return}
+ B.t=(B.t??1.5)-DT;if(B.t>0)return;const{L,men}=coups(G,s,f),e=G.e[s],eh=G.e[1-s],fin_=G.t>=DUREE-60;if(!L.length){B.t=.3;return}
+ /* l'autre est à sec : on appuie. Il est plein : on se méfie. */B.st={de:st.de,at:st.at*(1+f*cl((5-eh)*.07,-.25,.35))};
+ const Y=y=>s?FH-y:y,ici=G.u.filter(u=>u.s===s&&!u.tw&&u.hp>0);for(const o of L){const c=CARTES[o.k];let b=0;if(o.t==='r'&&c.hp>1200)b+=.7*f;if(o.t==='s'&&(c.rng>3||o.k==='menage'))b+=.8*f;if(o.t==='a'&&c.c>3&&!ici.length&&e<8&&!fin_)b-=1;if(DUOS.some(d=>d.a.includes(o.k)&&d.a.some(q=>q!==o.k&&ici.some(u=>u.k===q))))b+=1.1*f;if(st.fan&&st.fan.includes(o.k))b+=.8;if(st.zig&&B.voie!==undefined&&o.t!=='d'&&(o.x<9?0:1)!==B.voie)b+=.7;if(st.mur&&c.k==='b')b+=1;if(st.att&&!men.length&&e<st.att&&!fin_)b-=5;o.b=b}
+ /* téléphone lent : il réfléchit un peu moins */const len=cl(8/(B.ms||3),.7,1),max=Math.round((5+9*f)*len);while(L.length>max)L.splice(Math.floor(Math.random()*L.length),1);B.l=[{b:.25},...L];B.i=0;B.bn=-1e9;B.bo=null;B.h=Math.round(100*len);
+ /* ce qu'il n'est pas censé voir reste caché */const t=JSON.parse(JSON.stringify(G));t.fx=[];t.u=t.u.filter(u=>u.s===s||!u.inv||u.vu);B.txt=JSON.stringify(t)};
+if(typeof module!=='undefined')module.exports={CARTES,IDS,DUOS,CHIENS,nouveau,pas,jouer,robot,robotV,DEB,DT};
