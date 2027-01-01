@@ -8,7 +8,9 @@ const nouvelle=j=>{const n=j.length,[g,m]=ROLES[n],r=melange([...Array(g).fill('
  return{v:1,j:[...j],role,mort:null,t:n===4?45:60,t0:n===4?45:60,cles:0,besoin:n===4?3:4,salles:PLAN[n===4?4:n<7?5:n<9?7:9].map(([c,p])=>({c,p,e:0})),meneur:null,menes:[],hist:[],refus:0,tue:0,zone:0,der:0,raul:n<6?1:n<9?2:3,coup:n<6?2:3,appels:0,vus:[],fin:null}};
 const vivants=G=>G.j.filter(k=>k!==G.mort),camp=(G,r)=>G.j.filter(k=>G.role[k]===r);
 const taille=(G,i)=>Math.min(G.salles[i].p,vivants(G).length-1);
-const suivant=G=>{let l=vivants(G).filter(k=>!G.menes.includes(k));if(!l.length){G.menes=[];l=vivants(G).filter(k=>k!==G.meneur)}G.meneur=pioche(l);G.menes.push(G.meneur);return G.meneur};
+/* le meneur part toujours ; celui de la dernière fouille faite se repose à la suivante (ni meneur, ni dans l'équipe) */
+const repos=G=>{const h=G.hist[G.hist.length-1];return h&&h.men!==G.mort?h.men:null},dispo=G=>vivants(G).filter(k=>k!==repos(G));
+const suivant=G=>{let l=dispo(G).filter(k=>!G.menes.includes(k));if(!l.length){G.menes=[];l=dispo(G).filter(k=>k!==G.meneur);if(!l.length)l=dispo(G)}G.meneur=pioche(l);G.menes.push(G.meneur);return G.meneur};
 /* fin possible après une perte de temps ou une fouille */
 const verifie=G=>{if(G.fin)return G.fin;if(G.t<0)return G.fin={q:'m',p:'temps'};if(G.cles>=G.besoin)return null;const l=G.salles.filter(s=>!s.e);if(l.length<G.besoin-G.cles)return G.fin={q:'m',p:'cles'};if(!l.some(s=>s.c<=G.t))return G.fin={q:'m',p:'temps'};return null};
 const perd=(G,n)=>{G.t-=n;return verifie(G)};
@@ -28,4 +30,4 @@ const appel=G=>{const v=vivants(G),n=G.hist.length;if(G.fin||G.cles>=G.besoin||!
  else if(t==='complice'){a=non(mv);const o=melange(v.filter(k=>G.role[k]!=='m'));G.coup--;q=o[0];c=o[1]}
  else if(t==='star'){a=v.find(k=>G.role[k]==='d');G.star=1}else a=non(v);
  G.appels++;G.dernier=a;G.vus.push({t,a,A:q,B:c,n});return{t,a,A:q,B:c}};
-if(typeof module!=='undefined')module.exports={ROLES,SALLES,PLAN,nouvelle,vivants,camp,taille,suivant,verifie,refuse,fouille,compte,heureDeTuer,execute,elit,appel,pioche,melange};
+if(typeof module!=='undefined')module.exports={ROLES,SALLES,PLAN,nouvelle,vivants,camp,repos,dispo,taille,suivant,verifie,refuse,fouille,compte,heureDeTuer,execute,elit,appel,pioche,melange};

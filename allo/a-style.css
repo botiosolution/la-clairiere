@@ -3,7 +3,7 @@
 body{color:var(--creme);font:800 16px/1.35 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #app{max-width:520px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:var(--h) 16px var(--b);position:relative}
 h1,h2,b.g{font:400 34px/1.04 var(--t);margin:0;text-wrap:balance}h2{font-size:25px}p{margin:0;text-wrap:pretty}button{font:400 20px/1.1 var(--t);color:#20140c;background:var(--or);border:0;border-radius:16px;min-height:54px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
-button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.35}button.s{background:#ffffff1f;color:var(--creme)}button.r{background:var(--rouge);color:#fff}button.l{background:none;color:var(--creme);font-size:17px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.35}.p:disabled{opacity:.75}button.s{background:#ffffff1f;color:var(--creme)}button.r{background:var(--rouge);color:#fff}button.l{background:none;color:var(--creme);font-size:17px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .bas{margin-top:auto;display:grid;gap:10px;padding-top:14px}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}[hidden]{display:none!important}
 .haut{display:flex;justify-content:space-between;align-items:center;min-height:44px}.haut button{min-height:44px;min-width:44px;padding:6px 12px;font-size:16px}
 .c{text-align:center;align-items:center}.doux{opacity:.78}
