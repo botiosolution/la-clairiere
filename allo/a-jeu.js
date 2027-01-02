@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),app=$('#app'),lis=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const R=lis('alloR',{ore:.3,lire:false,muet:false,j:[],n:0}),garde=()=>ecrit('alloR',R);let G=null;try{G=JSON.parse(localStorage.getItem('alloG'))}catch(e){}if(G&&(G.v!==1||G.vu))G=null;
 /* 0 : pas de vidéo au début, Témort parle directement */
-const FILM=0;
+const FILM=1;
 const sauve=()=>ecrit('alloG',G),att=ms=>new Promise(r=>setTimeout(r,ms)),img=k=>'img/'+k+'.jpg',CHIENS=['shawn','baggi','mia','raul'];
 let ecran=0;/* numéro de l'écran affiché : tout ce qui attend s'arrête s'il change */
 const ecr=(cls,html)=>{Son.stop();app.className=cls;app.innerHTML=html;window.scrollTo(0,0);return++ecran},on=(s,f)=>{const e=app.querySelector(s);if(e)e.onclick=ev=>{Son.ouvre();Son.tape();f(ev,e)}},tous=(s,f)=>app.querySelectorAll(s).forEach(e=>e.onclick=ev=>{Son.ouvre();Son.tape();f(e,ev)});
